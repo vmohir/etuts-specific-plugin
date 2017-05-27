@@ -1,6 +1,7 @@
 <?php 
 // when new post (post_type = post) is published
-add_action(  'publish_post',  'on_new_post_published', 10, 2 );
+add_action(  'pending_to_publish',  'on_new_post_published', 10, 2 );
+add_action(  'draft_to_publish',  'on_new_post_published', 10, 2 );
 
 function on_new_post_published( $ID, $post) {
 	$format = get_post_format($post);
