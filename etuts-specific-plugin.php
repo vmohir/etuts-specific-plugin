@@ -18,6 +18,8 @@ include('customize-woocommerce.php');
 include('customize-bbpress.php');
 // customizing mycred
 include('customize-mycred.php');
+// on_new_post_published
+include('on_new_post_publish.php');
 
 if (is_admin()) {
 	// customizing tinymce
