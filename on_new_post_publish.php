@@ -1,8 +1,7 @@
 <?php 
-// when new post (post_type = post) is published
 add_action(  'pending_to_publish',  'on_new_post_published', 10, 1 );
 add_action(  'draft_to_publish',  'on_new_post_published', 10, 1 );
-add_action(  'draft_to_draft',  'on_new_post_published', 10, 1 );
+// add_action(  'draft_to_draft',  'on_new_post_published', 10, 1 ); // debug
 
 function on_new_post_published( $post) {
 	$id = $post->ID;
@@ -11,7 +10,7 @@ function on_new_post_published( $post) {
 
 	$content = ($post->post_content);
 	$excerpt = get_excerpt_by_id($id);
-	
+
 	$image_link = get_the_post_thumbnail_url($post, 'full');
 	$post_link = get_post_permalink($id);
 
