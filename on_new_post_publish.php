@@ -1,6 +1,7 @@
 <?php 
 add_action(  'pending_to_publish',  'on_new_post_published', 10, 1 );
 add_action(  'draft_to_publish',  'on_new_post_published', 10, 1 );
+add_action(  'new_to_publish',  'on_new_post_published', 10, 1 );
 // add_action(  'draft_to_draft',  'on_new_post_published', 10, 1 ); // debug
 
 function on_new_post_published( $post) {
