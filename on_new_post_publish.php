@@ -1,10 +1,13 @@
 <?php 
-add_action(  'pending_to_publish',  'on_new_post_published', 10, 1 );
-add_action(  'draft_to_publish',  'on_new_post_published', 10, 1 );
-add_action(  'new_to_publish',  'on_new_post_published', 10, 1 );
+// add_action(  'pending_to_publish',  'on_new_post_published', 10, 1 );
+// add_action(  'draft_to_publish',  'on_new_post_published', 10, 1 );
+// add_action(  'new_to_publish',  'on_new_post_published', 10, 1 );
+add_action( 'transition_post_status', 'on_new_post_published', 10, 3 );
 // add_action(  'draft_to_draft',  'on_new_post_published', 10, 1 ); // debug
 
-function on_new_post_published( $post) {
+function on_new_post_published( $new_status, $old_status, $post) {
+	if ($new_status != 'publish' || $old_status == 'publish')
+		return;
 	$id = $post->ID;
 	$format = get_post_format($post) ? : 'standard';
 	$title = $post->post_title;
@@ -23,9 +26,11 @@ function on_new_post_published( $post) {
 	}
 	
 	if ($format == 'aside') { // send post to telegram channel
+		$bot_id = get_post_meta( $id, 'bot_id', true );
 		$text = $title . "\n\n" . $content;
 		$data = [
 			'text' => $text,
+			'bot_id' => $bot_id,
 			'image_link' => $image_link,
 		];
 		wp_remote_post('https://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/send-post.php', ['body' => $data]);
