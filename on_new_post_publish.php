@@ -27,9 +27,9 @@ function on_new_post_published( $new_status, $old_status, $post) {
 	
 	if ($format == 'aside') { // send post to telegram channel
 		$bot_id = get_post_meta( $id, 'bot_id', true );
-		$text = $title . "\n\n" . $content;
 		$data = [
-			'text' => $text,
+			'title' => $title,
+			'content' => $content,
 			'bot_id' => $bot_id,
 			'image_link' => $image_link,
 		];
