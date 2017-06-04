@@ -1,12 +1,19 @@
 <?php 
-// add_action(  'pending_to_publish',  'on_new_post_published', 10, 1 );
-// add_action(  'draft_to_publish',  'on_new_post_published', 10, 1 );
-// add_action(  'new_to_publish',  'on_new_post_published', 10, 1 );
-add_action( 'transition_post_status', 'on_new_post_published', 10, 3 );
-// add_action(  'draft_to_draft',  'on_new_post_published', 10, 1 ); // debug
+// add_action(  'pending_to_publish',  'on_new_post_published', 20, 1 );
+// add_action(  'draft_to_publish',  'on_new_post_published', 20, 1 );
+// add_action(  'new_to_publish',  'on_new_post_published', 20, 1 );
+add_action( 'transition_post_status', 'on_new_post_published', 20, 3 );
+// add_action(  'draft_to_draft',  'on_new_post_published', 20, 1 ); // debug
+/*add_action( 'wp_insert_post', 'on_new_post_inserted', 20, 3 );
+
+function on_new_post_inserted( $post_id, $post, $update ) {
+	if ($post->post_status != 'publish' || $update)
+		return;
+	on_new_post_published($post->post_status, 'draft' , $post);
+}*/
 
 function on_new_post_published( $new_status, $old_status, $post) {
-	if ($new_status != 'publish' || $old_status == 'publish')
+	if ($new_status != 'publish' || $old_status != 'future')
 		return;
 	$id = $post->ID;
 	$format = get_post_format($post) ? : 'standard';
