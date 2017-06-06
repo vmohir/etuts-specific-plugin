@@ -38,11 +38,13 @@ function load_image_count_hook() {
 		public function count_images_in_post( $new_status, $old_status, $post ) {
 			$ID = $post->ID;
 			$user_id = $post->post_author;
+			$post_type = $post->post_type;
 			// Check for exclusions
 			if ( $this->core->exclude_user( $user_id ) === true ) return;
 
 			// post is newly published
 			if ( ! ($new_status == 'publish'  &&  $old_status != 'publish' && $old_status != 'private') ) return;
+			if ( $post_type != 'post' ) return;
 
 			$attachments = get_children( array( 'post_parent' => $ID, 'post_status' => 'inherit', 'post_type' => 'attachment', 'post_mime_type' => 'image', 'order' => 'ASC', 'orderby' => 'menu_order ID' ) );
   			$total_attachments = count( $attachments );
@@ -129,6 +131,7 @@ function load_word_count_hook() {
 
 			// post is newly published
 			if ( ! ($new_status == 'publish'  &&  $old_status != 'publish' && $old_status != 'private') ) return;
+			if ( $post_type != 'post' ) return;
 
 			$post_content = $post->post_content;
 			//trim it & remove tags
@@ -223,6 +226,7 @@ function load_frequent_publish_hook() {
 
 			// post is newly published
 			if ( ! ($new_status == 'publish'  &&  $old_status != 'publish' && $old_status != 'private') ) return;
+			if ( $post_type != 'post' ) return;
 
 			$author_id = $user_id;
 
