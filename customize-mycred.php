@@ -1,5 +1,20 @@
 <?php
 
+// helping functions 
+function post_has_already_been_published($ID) {
+	global $wpdb;
+	$pub_index = get_post_meta($ID, 'mycred_post_has_been_published', true);
+    if( empty( $pub_index ) && ! wp_is_post_revision( $ID ) ) {
+        update_post_meta($ID, 'mycred_post_has_been_published', 0);
+        $pub_index = 0;
+    } else {
+    	$pub_index = (int) $pub_index;
+    	$pub_index++;
+    	update_post_meta( $ID, 'mycred_post_has_been_published', $pub_index );
+    }
+    return ($pub_index > 2) ? false : true;
+}
+
 // myCred Exclude subscribers
 /*add_filter( 'mycred_exclude_user', 'mycred_pro_exclude_by_role', 10, 2 );
 function mycred_pro_exclude_by_role( $exclude, $user_id ) {
@@ -31,7 +46,7 @@ function load_image_count_hook() {
 		}
 		// Hook into WordPress
 		public function run() {
-			add_action( 'transition_post_status', array( $this, 'count_images_in_post' ), 10, 3 );
+			add_action( 'transition_post_status', array( $this, 'count_images_in_post' ), 30, 3 );
 		}
 
 		// Check if the user qualifies for points
@@ -43,6 +58,7 @@ function load_image_count_hook() {
 			if ( $this->core->exclude_user( $user_id ) === true ) return;
 
 			// post is newly published
+			if (post_has_already_been_published($ID)) return;
 			if ( ! ($new_status == 'publish'  &&  $old_status != 'publish' && $old_status != 'private') ) return;
 			if ( $post_type != 'post' ) return;
 
@@ -118,7 +134,7 @@ function load_word_count_hook() {
 		}
 		// Hook into wordPress
 		public function run() {
-			add_action( 'transition_post_status', array( $this, 'count_words_in_post' ), 10, 3 );
+			add_action( 'transition_post_status', array( $this, 'count_words_in_post' ), 30, 3 );
 		}
 
 		// Check if the user qualifies for points
@@ -130,6 +146,7 @@ function load_word_count_hook() {
 			if ( $this->core->exclude_user( $user_id ) === true ) return;
 
 			// post is newly published
+			if (post_has_already_been_published($ID)) return;
 			if ( ! ($new_status == 'publish'  &&  $old_status != 'publish' && $old_status != 'private') ) return;
 			if ( $post_type != 'post' ) return;
 
@@ -214,7 +231,7 @@ function load_frequent_publish_hook() {
 		}
 		// Hook into WordPress
 		public function run() {
-			add_action( 'transition_post_status', array( $this, 'frequent_publishing_post' ), 10, 3 );
+			add_action( 'transition_post_status', array( $this, 'frequent_publishing_post' ), 30, 3 );
 		}
 
 		// Check if the user qualifies for points
@@ -225,6 +242,7 @@ function load_frequent_publish_hook() {
 			if ( $this->core->exclude_user( $user_id ) === true ) return;
 
 			// post is newly published
+			if (post_has_already_been_published($ID)) return;
 			if ( ! ($new_status == 'publish'  &&  $old_status != 'publish' && $old_status != 'private') ) return;
 			if ( $post_type != 'post' ) return;
 
