@@ -20,6 +20,8 @@ include('customize-bbpress.php');
 include('customize-mycred.php');
 // on_new_post_published
 include('on_new_post_publish.php');
+// publish to channel button
+include('publish-to-channel.php')
 
 if (is_admin()) {
 	// customizing tinymce
