@@ -1,6 +1,7 @@
 <?php 
 
 add_action( 'post_submitbox_start', function() {
-    echo '<a href="'. plugin_dir_path( dirname( __FILE__ ) ) .'generate.php">Generate file</button>';
+	global $post;
+    echo '<button href="'. plugin_dir_url( __FILE__ ) .'scripts/post-to-channel.php?post_id='. $post->ID .'">'.__( 'Send to channel', 'etuts' ).'</button>';
 });
 
