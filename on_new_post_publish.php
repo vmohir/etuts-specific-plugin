@@ -1,8 +1,9 @@
 <?php 
 // add_action(  'pending_to_publish',  'on_new_post_published', 20, 1 );
 // add_action(  'draft_to_publish',  'on_new_post_published', 20, 1 );
-// add_action(  'new_to_publish',  'on_new_post_published', 20, 1 );
-add_action( 'transition_post_status', 'on_new_post_published', 20, 3 );
+add_action(  'future_to_publish',  'on_scheduled_post_published', 20, 1 );
+// add_action(  'publish_to_publish',  'on_scheduled_post_published', 20, 1 );
+// add_action( 'transition_post_status', 'on_new_post_published', 20, 3 );
 // add_action(  'draft_to_draft',  'on_new_post_published', 20, 1 ); // debug
 /*add_action( 'wp_insert_post', 'on_new_post_inserted', 20, 3 );
 
@@ -11,7 +12,9 @@ function on_new_post_inserted( $post_id, $post, $update ) {
 		return;
 	on_new_post_published($post->post_status, 'draft' , $post);
 }*/
-
+function on_scheduled_post_published($post) {
+	on_new_post_published('publish', 'future', $post);
+}
 function on_new_post_published( $new_status, $old_status, $post) {
 	if ($new_status != 'publish' || $old_status != 'future')
 		return;
@@ -20,6 +23,7 @@ function on_new_post_published( $new_status, $old_status, $post) {
 	$title = $post->post_title;
 
 	$content = ($post->post_content);
+	$content = str_replace('<!--more-->', '', $content);
 	$excerpt = get_excerpt_by_id($id);
 
 	$image_link = get_the_post_thumbnail_url($post, 'full');
@@ -39,6 +43,7 @@ function on_new_post_published( $new_status, $old_status, $post) {
 			'content' => $content,
 			'bot_id' => $bot_id,
 			'image_link' => $image_link,
+			// 'debug' => $old_status . ' ' . $new_status,
 		];
 		wp_remote_post('https://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/send-post.php', ['body' => $data]);
 	} else if ($format == 'standard') {
