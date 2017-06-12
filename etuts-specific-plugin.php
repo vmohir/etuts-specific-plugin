@@ -1,6 +1,6 @@
 <?php
 /*
-Plugin Name: Custom plugin for etuts.ir
+Plugin Name: specific plugin for etuts.ir
 Description: Etuts specific plugin
 */
 
@@ -32,7 +32,7 @@ if (is_admin()) {
 include('add-bbpress-quick-topic-comment-form.php');
 
 function my_plugin_init() {
-  load_plugin_textdomain( 'etuts-custom-plugin', false, 'etuts-custom-plugin/languages' );
+  load_plugin_textdomain( 'etuts-specific-plugin', false, 'etuts-specific-plugin/languages' );
 }
 add_action('init', 'my_plugin_init');
 function debug_load_textdomain( $domain , $mofile  ){

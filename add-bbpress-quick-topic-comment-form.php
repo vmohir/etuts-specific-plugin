@@ -7,8 +7,8 @@ function add_bbpress_quick_topic_comment_form_before() {
 		<div id="respond-topic-tabs">
 			<div id="symple-tab-124213" class="symple-tabs ui-tabs ui-widget ui-widget-content ui-corner-all">
 				<ul class="ui-tabs-nav symple-clearfix ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all" role="tablist">
-					<li class="ui-state-default ui-corner-top ui-tabs-active ui-state-active" role="tab" tabindex="0" aria-controls="symple-tab-tab-1" aria-labelledby="ui-id-1" aria-selected="true" aria-expanded="true"><a href="#symple-tab-tab-1" class="ui-tabs-anchor" role="presentation" tabindex="-1" id="ui-id-1"><?php _e( 'Send comment', 'etuts-custom-plugin' ); ?></a></li>
-					<li class="ui-state-default ui-corner-top" role="tab" tabindex="-1" aria-controls="symple-tab-tab-2" aria-labelledby="ui-id-2" aria-selected="false" aria-expanded="false"><a href="#symple-tab-tab-2" class="ui-tabs-anchor" role="presentation" tabindex="-1" id="ui-id-2"><?php _e( 'Ask question', 'etuts-custom-plugin' ); ?></a></li>
+					<li class="ui-state-default ui-corner-top ui-tabs-active ui-state-active" role="tab" tabindex="0" aria-controls="symple-tab-tab-1" aria-labelledby="ui-id-1" aria-selected="true" aria-expanded="true"><a href="#symple-tab-tab-1" class="ui-tabs-anchor" role="presentation" tabindex="-1" id="ui-id-1"><?php _e( 'Send comment', 'etuts-specific-plugin' ); ?></a></li>
+					<li class="ui-state-default ui-corner-top" role="tab" tabindex="-1" aria-controls="symple-tab-tab-2" aria-labelledby="ui-id-2" aria-selected="false" aria-expanded="false"><a href="#symple-tab-tab-2" class="ui-tabs-anchor" role="presentation" tabindex="-1" id="ui-id-2"><?php _e( 'Ask question', 'etuts-specific-plugin' ); ?></a></li>
 				</ul>
 				<div id="symple-tab-tab-1" class="tab-content symple-clearfix  ui-tabs-panel ui-widget-content ui-corner-bottom" aria-labelledby="ui-id-1" role="tabpanel" aria-hidden="false">
 
