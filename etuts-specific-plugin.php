@@ -31,8 +31,13 @@ if (is_admin()) {
 // for testing
 include('add-bbpress-quick-topic-comment-form.php');
 
-add_action( 'plugins_loaded', 'load_text_domain' );
-function load_text_domain() {
-	load_plugin_textdomain( 'etuts', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/');
+function my_plugin_init() {
+  load_plugin_textdomain( 'etuts-custom-plugin', false, 'etuts-custom-plugin/languages' );
 }
+add_action('init', 'my_plugin_init');
+function debug_load_textdomain( $domain , $mofile  ){
+	// if (current_user_can( 'administrator' ))
+    	// echo "Trying ",$domain," at ",$mofile,"<br />\n";
+}
+add_action('load_textdomain','debug_load_textdomain',10,2);
 ?>
