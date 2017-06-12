@@ -31,4 +31,8 @@ if (is_admin()) {
 // for testing
 include('add-bbpress-quick-topic-comment-form.php');
 
+add_action( 'plugins_loaded', 'load_text_domain' );
+function load_text_domain() {
+	load_plugin_textdomain( 'etuts', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/');
+}
 ?>
