@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: etuts custom plugin\n"
+"POT-Creation-Date: 2017-06-13 02:47+0430\n"
+"PO-Revision-Date: 2017-06-13 02:48+0430\n"
+"Last-Translator: \n"
+"Language-Team: Vahid Mohammadi <email@vmoh.ir>\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 1.8.7.1\n"
+"X-Poedit-Basepath: ..\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: add-bbpress-quick-topic-comment-form.php:10
+msgid "Send comment"
+msgstr "ارسال دیدگاه"
+
+#: add-bbpress-quick-topic-comment-form.php:11
+msgid "Ask question"
+msgstr "پرسیدن سوال"
+
+#: customize-mycred.php:92 customize-mycred.php:189 customize-mycred.php:296
+#: customize-mycred.php:379
+msgid "Log template"
+msgstr ""
+
+#: customize-mycred.php:368
+msgid "Post View"
+msgstr "بازدید مطلب"
+
+#: customize-mycred.php:374
+msgid "Limit"
+msgstr "محدودیت"
+
+#: customize-woocommerce.php:7
+msgid "تومان ایران"
+msgstr ""
+
+#: post-views-count.php:9
+msgid "0 بازدید"
+msgstr ""
+
+#: post-views-count.php:11
+msgid " بازدید"
+msgstr ""
+
+#: publish-to-channel.php:6
+msgid "Send to channel"
+msgstr "کانال"
+
+#: show-recent-posts-widget.php:12
+msgid "Recent posts with thumbnail"
+msgstr "آخرین مطالب با عکس"
+
+#: show-recent-posts-widget.php:15
+msgid "Recent posts thumb widget"
+msgstr "ابزارک آخرین مطالب با عکس"
+
+#: show-recent-posts-widget.php:67
+msgid "Recent posts"
+msgstr "آخرین مطالب"
+
+#: show-recent-posts-widget.php:72
+msgid "Title:"
+msgstr "عنوان: "
