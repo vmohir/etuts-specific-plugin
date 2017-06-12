@@ -1,20 +1,20 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: etuts custom plugin\n"
-"POT-Creation-Date: 2017-06-13 02:47+0430\n"
-"PO-Revision-Date: 2017-06-13 03:19+0430\n"
-"Last-Trreanslator: \n"
+"POT-Creation-Date: 2017-06-13 03:26+0430\n"
+"PO-Revision-Date: 2017-06-13 03:27+0430\n"
+"Last-Translator: \n"
 "Language-Team: Vahid Mohammadi <email@vmoh.ir>\n"
 "Language: fa_IR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Last-Trreanslator: \n"
 "X-Generator: Poedit 1.8.7.1\n"
 "X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-KeywordsList: __;_e\n"
-"Last-Translator: \n"
 "X-Poedit-SearchPath-0: .\n"
 
 #: add-bbpress-quick-topic-comment-form.php:10
@@ -43,12 +43,12 @@ msgid "تومان ایران"
 msgstr ""
 
 #: post-views-count.php:9
-msgid "0 بازدید"
-msgstr ""
+msgid "0 view"
+msgstr "0 بازدید"
 
 #: post-views-count.php:11
-msgid " بازدید"
-msgstr ""
+msgid " views"
+msgstr " بازدید"
 
 #: publish-to-channel.php:6
 msgid "Send to channel"
