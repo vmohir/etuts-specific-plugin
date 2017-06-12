@@ -9,10 +9,10 @@ class recent_posts_thumbnail_widget extends WP_Widget {
 		'recent_posts_thumb_widget', 
 
 		// Widget name will appear in UI
-		__('Recent posts with thumbnail', 'etuts'), 
+		__('Recent posts with thumbnail', 'etuts-specific-plugin'), 
 
 		// Widget description
-		array( 'description' => __( 'Recent posts thumb widget', 'etuts' ), ) );
+		array( 'description' => __( 'Recent posts thumb widget', 'etuts-specific-plugin' ), ) );
 	}
 
 	// Creating widget front-end
@@ -64,7 +64,7 @@ class recent_posts_thumbnail_widget extends WP_Widget {
 			$title = $instance[ 'title' ];
 		}
 		else {
-			$title = __( 'Recent posts', 'etuts' );
+			$title = __( 'Recent posts', 'etuts-specific-plugin' );
 		}
 		// Widget admin form
 		?>

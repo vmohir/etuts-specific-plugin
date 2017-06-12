@@ -6,9 +6,9 @@ function getPostViews($postID){
 	if($count==''){
 		delete_post_meta($postID, $count_key);
 		add_post_meta($postID, $count_key, '0');
-		return __('0 بازدید','etuts');
+		return __('0 view','etuts-specific-plugin');
 	}
-	return $count . __(' بازدید','etuts');
+	return $count . __(' views','etuts-specific-plugin');
 }
 function setPostViews($postID) {
 	$user_ip = $_SERVER['REMOTE_ADDR']; //retrieve the current IP address of the visitor
