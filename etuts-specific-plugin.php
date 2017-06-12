@@ -28,4 +28,7 @@ if (is_admin()) {
 	include('customize-tinymce.php');
 }
 
+// for testing
+include('add-bbpress-quick-topic-comment-form.php');
+
 ?>
