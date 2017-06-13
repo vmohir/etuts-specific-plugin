@@ -11,7 +11,7 @@ function create_comment_contianer_before() {
 	<div id="respond-topic-tabs">
 	<?php
 }
-add_action( 'comment_form_after', 'create_comment_contianer_after', 1);
+add_action( 'comment_form_after', 'create_comment_contianer_after', 200);
 function create_comment_contianer_after() {
 	?>
 	</div>
