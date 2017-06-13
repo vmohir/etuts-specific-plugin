@@ -1,5 +1,5 @@
 <?php 
-add_action( 'comment_form_before', 'add_bbpress_quick_topic_comment_form_before');
+add_action( 'comment_form_before', 'add_bbpress_quick_topic_comment_form_before', 50);
 function add_bbpress_quick_topic_comment_form_before() {
 	// if (is_plugin_active( 'symple-shortcodes/symple-shortcodes.php' )) {
 		echo do_shortcode( '[symple_tabgroup][/symple_tabgroup]' ); // initialize the symple shortcode plugin
