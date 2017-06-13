@@ -21,7 +21,7 @@ function add_bbpress_quick_topic_comment_form_after() {
 		?>
 				</div>
 				<div id="symple-tab-tab-2" class="tab-content symple-clearfix  ui-tabs-panel ui-widget-content ui-corner-bottom" aria-labelledby="ui-id-2" role="tabpanel" aria-hidden="true" style="display: none;">
-					<?php echo do_shortcode( '[bbp-topic-form]' ); ?>
+					<?php bbp_get_template_part( 'form', 'quick-topic' ); ?>
 				</div>
 			</div>
 		</div>
