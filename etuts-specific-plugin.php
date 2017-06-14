@@ -24,6 +24,8 @@ include('on-new-post-publish.php');
 include('publish-to-channel.php');
 // add-bbpress-quick-topic-comment-form
 include('add-bbpress-quick-topic-comment-form.php');
+// bbpress anonymous user subscription
+include('bbpress-send-new-replies-to-topic-author.php');
 
 if (is_admin()) {
 	// customizing tinymce
