@@ -20,6 +20,8 @@ include('customize-bbpress.php');
 include('customize-mycred.php');
 // on_new_post_published
 include('on-new-post-publish.php');
+// on_new_comment_published
+include('on-new-comment.php');
 // publish to channel button
 include('publish-to-channel.php');
 // add-bbpress-quick-topic-comment-form
