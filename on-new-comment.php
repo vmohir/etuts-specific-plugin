@@ -1,10 +1,6 @@
 <?php 
 
-/*add_action( 'comment_post', 'show_message_function', 10, 2 );
-function show_message_function( $commentID, $comment_approved ) {
-	notify_author_with_tbot($commentID, get_comment( $commentID ));
-}
-*/add_action( 'wp_insert_comment', 'notify_author_with_tbot', 20, 2 );
+add_action( 'wp_insert_comment', 'notify_author_with_tbot', 20, 2 );
 
 function notify_author_with_tbot($commentID , $comment) {
 	if (get_comment($commentID) != $comment)
