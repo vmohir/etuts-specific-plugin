@@ -8,6 +8,10 @@ function notify_author_with_tbot($commentID , $comment) {
 	$post = get_post( $comment->comment_post_ID );
 	$author = get_userdata( $post->post_author );
 
+	// if comment author == post author
+	if ($author->user_email == $comment->comment_email)
+		return;
+
 	$data = [
 		'author_username' => $author->user_login,
 		'post_title' => $post->post_title,
