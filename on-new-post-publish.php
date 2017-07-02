@@ -5,13 +5,6 @@ add_action(  'future_to_publish',  'on_scheduled_post_published', 20, 1 );
 // add_action(  'publish_to_publish',  'on_scheduled_post_published', 20, 1 );
 // add_action( 'transition_post_status', 'on_new_post_published', 20, 3 );
 // add_action(  'draft_to_draft',  'on_new_post_published', 20, 1 ); // debug
-/*add_action( 'wp_insert_post', 'on_new_post_inserted', 20, 3 );
-
-function on_new_post_inserted( $post_id, $post, $update ) {
-	if ($post->post_status != 'publish' || $update)
-		return;
-	on_new_post_published($post->post_status, 'draft' , $post);
-}*/
 function on_scheduled_post_published($post) {
 	on_new_post_published('publish', 'future', $post);
 }
