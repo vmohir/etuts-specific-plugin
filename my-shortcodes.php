@@ -13,7 +13,7 @@ function authorship_signup_form_shortcode( $atts ) {
 		$output .= '
 		<form method="post" action="'.plugin_dir_url( __FILE__ ).'scripts/signup-user-as-author.php">
 			<input type="hidden" name="username" value="'. $username_value .'" />
-			<p>'.__( 'To signup as an author, Press the following button', 'domain' ).'</p>
+			<p>'.__( 'To signup as an author, Press the following button', 'etuts-specific-plugin' ).'</p>
 			<input name="submit" type="submit" value="'.__('Sign me up as author','etuts-specific-plugin').'" />
 		</form>';
 	}
