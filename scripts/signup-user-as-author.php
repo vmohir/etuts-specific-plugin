@@ -8,4 +8,4 @@ $username = $_POST['username'];
 $user = get_user_by( 'login', $username );
 $user->add_role('contributor');
 
-header('Location: ' . get_user_edit_profile_link($user->ID));
+header('Location: ' . get_admin_url());
