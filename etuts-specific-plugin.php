@@ -28,6 +28,8 @@ include('publish-to-channel.php');
 include('add-bbpress-quick-topic-comment-form.php');
 // bbpress anonymous user subscription
 include('bbpress-send-new-replies-to-topic-author.php');
+// Shortcodes
+include('my-shortcodes.php');
 
 if (is_admin()) {
 	// customizing tinymce

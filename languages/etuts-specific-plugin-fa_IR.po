@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: etuts custom plugin\n"
-"POT-Creation-Date: 2017-06-13 06:43+0430\n"
-"PO-Revision-Date: 2017-06-13 06:44+0430\n"
+"POT-Creation-Date: 2017-07-03 12:27+0430\n"
+"PO-Revision-Date: 2017-07-03 12:28+0430\n"
 "Last-Translator: \n"
 "Language-Team: Vahid Mohammadi <email@vmoh.ir>\n"
 "Language: fa_IR\n"
@@ -25,13 +25,25 @@ msgstr ""
 "لطفا اگر سوالی <b>نامرتبط</b> با این مطلب دارید، از تب «پرسیدن سوال» استفاده "
 "کنید"
 
-#: add-bbpress-quick-topic-comment-form.php:15
+#: add-bbpress-quick-topic-comment-form.php:26
 msgid "Send comment"
 msgstr "ارسال دیدگاه"
 
-#: add-bbpress-quick-topic-comment-form.php:16
+#: add-bbpress-quick-topic-comment-form.php:27
 msgid "Ask question"
 msgstr "پرسیدن سوال"
+
+#: bbpress-send-new-replies-to-topic-author.php:24
+msgid "New reply to your topic"
+msgstr "یک پاسخ جدید به تاپیک شما"
+
+#: bbpress-send-new-replies-to-topic-author.php:25
+msgid ""
+"New reply to your topic\n"
+"In order to view the reply, open the bellow link\n"
+msgstr ""
+"یک پاسخ جدید به تاپیک شما\n"
+"برای دیدن این پاسخ، لینک زیر را باز کنید\n"
 
 #: customize-mycred.php:92 customize-mycred.php:189 customize-mycred.php:296
 #: customize-mycred.php:379
@@ -49,6 +61,18 @@ msgstr "محدودیت"
 #: customize-woocommerce.php:7
 msgid "تومان ایران"
 msgstr ""
+
+#: my-shortcodes.php:8
+msgid "you must be logged in. Please login/signup first"
+msgstr "شما باید عضو سایت باشید. لطفا وارد/عضو شوید"
+
+#: my-shortcodes.php:16
+msgid "To signup as an author, Press the following button"
+msgstr "برای عضویت به عنوان نویسنده، از این دکمه استفاده کنید."
+
+#: my-shortcodes.php:17
+msgid "Sign me up as author"
+msgstr "ثبت نام به عنوان نویسنده"
 
 #: post-views-count.php:9
 msgid "0 view"
@@ -77,3 +101,9 @@ msgstr "آخرین مطالب"
 #: show-recent-posts-widget.php:72
 msgid "Title:"
 msgstr "عنوان: "
+
+#~ msgid "username"
+#~ msgstr "نام کاربری"
+
+#~ msgid "Submit"
+#~ msgstr "ارسال"
