@@ -30,6 +30,8 @@ include('add-bbpress-quick-topic-comment-form.php');
 include('bbpress-send-new-replies-to-topic-author.php');
 // Shortcodes
 include('my-shortcodes.php');
+// Dashboard widgets
+include('dashboard-widgets.php');
 
 if (is_admin()) {
 	// customizing tinymce
