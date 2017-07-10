@@ -4,8 +4,8 @@ Plugin Name: specific plugin for etuts.ir
 Description: Etuts specific plugin
 */
 
-// a widget for displaying latest posts with thumbnails
-include('show-recent-posts-widget.php');
+// sidebar widgets
+include('my-widgets.php');
 // setting the default display name for registered users
 include('set-user-display-name.php');
 // post views count

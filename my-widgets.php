@@ -89,4 +89,3 @@ function recent_posts_thumbnail_load_widget() {
 }
 add_action( 'widgets_init', 'recent_posts_thumbnail_load_widget' );
 
-?>
