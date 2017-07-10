@@ -13,7 +13,7 @@ function notify_author_admin_with_tbot($commentID , $comment) {
 	// if comment author == post author
 	if ($author->user_email == $comment->comment_email) return;
 
-	$just_notif = ($comment->comment_approved == 1 || $comment->comment_approved == 'spam') ? true , false;
+	$just_notif = ($comment->comment_approved == 1 || $comment->comment_approved == 'spam') ? true : false;
 
 	$data = [
 		'author_username' => $author->user_login,
