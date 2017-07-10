@@ -31,83 +31,88 @@ function image_count_hook( $installed ) {
 	);
 	return $installed;
 }
-add_action( 'mycred_load_hooks', 'load_image_count_hook' );
+add_action('mycred_init', 'load_image_count_hook' );
 function load_image_count_hook() {
 	class images_in_post_hook extends myCRED_Hook {
-		// Construct
-		function __construct( $hook_prefs, $type ) {
-			parent::__construct( array(
-				'id'       => 'number_of_images_in_post',
-				'defaults' => array(
+	// Construct
+	function __construct( $hook_prefs, $type = 'mycred_default' ) {
+		parent::__construct( array(
+			'id'       => 'number_of_images_in_post',
+			'defaults' => array(
+				'image_count' => array(
 					'creds'   => 70,
 					'log'     => '%plural% برای محتوای مطلب شما'
-				)
-			), $hook_prefs, $type );
-		}
-		// Hook into WordPress
-		public function run() {
-			add_action( 'transition_post_status', array( $this, 'count_images_in_post' ), 30, 3 );
-		}
-
-		// Check if the user qualifies for points
-		public function count_images_in_post( $new_status, $old_status, $post ) {
-			$ID = $post->ID;
-			$user_id = $post->post_author;
-			$post_type = $post->post_type;
-			// Check for exclusions
-			if ( $this->core->exclude_user( $user_id ) === true ) return;
-
-			// post is newly published
-			if (post_has_already_been_published($ID)) return;
-			if ( ! ($new_status == 'publish'  &&  $old_status != 'publish' && $old_status != 'private') ) return;
-			if ( $post_type != 'post' ) return;
-
-			$attachments = get_children( array( 'post_parent' => $ID, 'post_status' => 'inherit', 'post_type' => 'attachment', 'post_mime_type' => 'image', 'order' => 'ASC', 'orderby' => 'menu_order ID' ) );
-  			$total_attachments = count( $attachments );
-  			
-  			// Execute
-			$this->core->add_creds(
-				'images_post_count',
-				$user_id,
-				$this->prefs['creds'] * $total_attachments,
-				// $this->prefs['creds'],
-				$this->prefs['log'] . " در " . $post->post_title,
-				// $this->prefs['log'],
-				0,
-				'',
-				$m
-			);
-		}
-			// Add Settings
-		public function preferences() {
-				// Our settings are available under $this->prefs
-				$prefs = $this->prefs; ?>
-
-		<label class="subheader"><?php echo $this->core->plural(); ?></label>
-		<ol>
-			<li>
-				<div class="h2"><input type="text" name="<?php echo $this->field_name( 'creds' ); ?>" id="<?php echo $this->field_id( 'creds' ); ?>" value="<?php echo $this->core->format_number( $prefs['creds'] ); ?>" size="8" /></div>
-			</li>
-		</ol>
-		<label class="subheader"><?php _e( 'Log template', 'mycred' ); ?></label>
-		<ol>
-			<li>
-				<div class="h2"><input type="text" name="<?php echo $this->field_name( 'log' ); ?>" id="<?php echo $this->field_id( 'log' ); ?>" value="<?php echo $prefs['log']; ?>" class="long" /></div>
-			</li>
-		</ol>
-		<?php }
-			// Sanitize Preferences
-		public function sanitise_preferences( $data ) {
-			if ( isset( $data['limit'] ) && isset( $data['limit_by'] ) ) {
-				$limit = sanitize_text_field( $data['limit'] );
-				if ( $limit == '' ) $limit = 0;
-				$data['limit'] = $limit . '/' . $data['limit_by'];
-				unset( $data['limit_by'] );
-			}
-			return $data;
-		}
-
+				),
+			)
+		), $hook_prefs, $type );
 	}
+	// Hook into WordPress
+	public function run() {
+		if ( $this->prefs['image_count']['creds'] != 0 )
+			add_action( 'transition_post_status', array( $this, 'count_images_in_post' ), 30, 3 );
+	}
+
+	// Check if the user qualifies for points
+	public function count_images_in_post( $new_status, $old_status, $post ) {
+		$ID = $post->ID;
+		$user_id = $post->post_author;
+		$post_type = $post->post_type;
+		
+		// Check for exclusions
+		if ( $this->core->exclude_user( $user_id ) === true ) return;
+
+		// post is newly published
+		// if (post_has_already_been_published($ID)) return;
+		if ( ! ($new_status == 'publish'  &&  $old_status != 'publish' && $old_status != 'private') ) return;
+		if ( $post_type != 'post' ) return;
+		// Make sure this is unique event
+		if ( $this->core->has_entry( 'images_post_count', $post_id, $user_id ) ) return;
+
+		$attachments = get_children( array( 'post_parent' => $ID, 'post_status' => 'inherit', 'post_type' => 'attachment', 'post_mime_type' => 'image', 'order' => 'ASC', 'orderby' => 'menu_order ID' ) );
+		$total_attachments = count( $attachments );
+			
+		
+
+		// Execute
+		$this->core->add_creds(
+			'images_post_count',
+			$user_id,
+			$this->prefs['image_count']['creds'] * $total_attachments,
+			$this->prefs['image_count']['log'] . " در " . $post->post_title,
+			$post_id,
+			'',
+			$this->mycred_type
+		);
+	}
+		// Add Settings
+	public function preferences() {
+			// Our settings are available under $this->prefs
+			$prefs = $this->prefs; ?>
+
+	<label class="subheader" for="<?php echo $this->field_id( array('image_count' => 'creds') ); ?>"><?php echo $this->core->plural(); ?></label>
+	<ol>
+		<li>
+			<div class="h2"><input type="text" name="<?php echo $this->field_name( array('image_count' => 'creds') ); ?>" id="<?php echo $this->field_id( array('image_count' => 'creds') ); ?>" value="<?php echo $this->core->number( $prefs['image_count']['creds'] ); ?>" size="8" /></div>
+		</li>
+	</ol>
+	<label class="subheader" for="<?php echo $this->field_id( array('image_count' => 'log') ); ?>"><?php _e( 'Log template', 'mycred' ); ?></label>
+	<ol>
+		<li>
+			<div class="h2"><input type="text" name="<?php echo $this->field_name( array('image_count' => 'log') ); ?>" id="<?php echo $this->field_id( array('image_count' => 'log') ); ?>" value="<?php echo $prefs['log']; ?>" class="long" /></div>
+		</li>
+	</ol>
+	<?php }
+		// Sanitize Preferences
+	/*public function sanitise_preferences( $data ) {
+		if ( isset( $data['limit'] ) && isset( $data['limit_by'] ) ) {
+			$limit = sanitize_text_field( $data['limit'] );
+			if ( $limit == '' ) $limit = 0;
+			$data['limit'] = $limit . '/' . $data['limit_by'];
+			unset( $data['limit_by'] );
+		}
+		return $data;
+	}*/
+}
 }
 // word count hook
 add_filter( 'mycred_setup_hooks', 'word_count_hook' );
@@ -127,7 +132,7 @@ function load_word_count_hook() {
 			parent::__construct( array(
 				'id'       => 'number_of_words_in_post',
 				'defaults' => array(
-					'creds'   => 3,
+					'creds'   => 4,
 					'log'     => '%plural% برای میزان کیفیت مطلب شما'
 				)
 			), $hook_prefs, $type );
@@ -146,9 +151,11 @@ function load_word_count_hook() {
 			if ( $this->core->exclude_user( $user_id ) === true ) return;
 
 			// post is newly published
-			if (post_has_already_been_published($ID)) return;
+			// if (post_has_already_been_published($ID)) return;
 			if ( ! ($new_status == 'publish'  &&  $old_status != 'publish' && $old_status != 'private') ) return;
 			if ( $post_type != 'post' ) return;
+			// Make sure this is unique event
+			if ( $this->core->has_entry( 'images_post_count', $post_id, $user_id ) ) return;
 
 			$post_content = $post->post_content;
 			//trim it & remove tags
@@ -167,12 +174,10 @@ function load_word_count_hook() {
 				'words_post_count',
 				$user_id,
 				$this->prefs['creds'] * $words_count,
-				// $this->prefs['creds'],
 				$this->prefs['log'] . " در " . $post->post_title,
-				// $this->prefs['log'],
-				0,
+				$post_id,
 				'',
-				$m
+				$this->mycred_type
 			);
 		}
 			// Add Settings
@@ -207,6 +212,7 @@ function load_word_count_hook() {
 	}
 }
 // post frequent publish hook
+/*
 add_filter( 'mycred_setup_hooks', 'frequent_publish_hook' );
 function frequent_publish_hook( $installed ) {
 	$installed['frequent_publish_hook'] = array(
@@ -242,7 +248,7 @@ function load_frequent_publish_hook() {
 			if ( $this->core->exclude_user( $user_id ) === true ) return;
 
 			// post is newly published
-			if (post_has_already_been_published($ID)) return;
+			// if (post_has_already_been_published($ID)) return;
 			if ( ! ($new_status == 'publish'  &&  $old_status != 'publish' && $old_status != 'private') ) return;
 			if ( $post_type != 'post' ) return;
 
@@ -255,10 +261,10 @@ function load_frequent_publish_hook() {
 			);
 
 			$query      = new WP_Query( $args );
-			$last_posts = $query->get_posts(); /*Array of post objects*/
+			$last_posts = $query->get_posts(); // Array of post objects
 
-			$last_post        = $last_posts[0]; /*The most recent post object*/
-			$second_last_post = $last_posts[1]; /*The second most recent post object*/
+			$last_post        = $last_posts[0]; // The most recent post object
+			$second_last_post = $last_posts[1]; // The second most recent post object
 
 			$last_post_date        = $last_post->post_date_gmt;
 			$second_last_post_date = $second_last_post->post_date_gmt;
@@ -266,7 +272,7 @@ function load_frequent_publish_hook() {
 			$last_post_date        = strtotime( $last_post_date );
 			$second_last_post_date = strtotime( $second_last_post_date );
 
-			if ( ( $last_post_date - $post_date ) > 24*60*60 + 6*60*60 /*offset*/ )
+			if ( ( $last_post_date - $post_date ) > 24*60*60 + 6*60*60 )
 			    return;
   			
   			// Execute
@@ -313,6 +319,8 @@ function load_frequent_publish_hook() {
 
 	}
 }
+*/
+/*
 // post views hook
 add_filter( 'mycred_setup_hooks', 'register_wp_postviews_hook_in_mycred' );
 function register_wp_postviews_hook_in_mycred( $installed ) {
@@ -394,5 +402,4 @@ if ( class_exists( 'myCRED_Hook' ) ) :
 		}
 	}
 endif;
-
-?>
+*/

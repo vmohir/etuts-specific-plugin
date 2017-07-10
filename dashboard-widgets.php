@@ -27,7 +27,7 @@ function new_authors_steps_functions() { ?>
 	<p>به سایت etuts.ir خوش آمدید. اینجا بخش ادمین سایته. شما اکنون نویسنده ی سایت هستید. لطفا این مراحل را انجام دهید:</p>
 	<ol>
 		<li>وارد ربات تلگرام ما <a href="http://t.me/etutsbot" target="_blank">@etutsbot</a> شوید و دستور /aut_val را وارد کنید.</li>
-		<li>لطفا <a href="<?php echo get_user_edit_profile_link(get_current_user_id()); ?>">پروفایل خود را تکمیل کنید.</a></li>
+		<li>لطفا <a href="<?php echo get_user_edit_profile_link(get_current_user_id()); ?>" target="_blank">پروفایل خود را تکمیل کنید.</a></li>
 		<li>آموزش نوشتن مطلب را در همین صفحه بخوانید</li>
 	</ol>
 <?php }

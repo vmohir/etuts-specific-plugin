@@ -1,8 +1,10 @@
 <?php 
 
-add_action( 'wp_insert_comment', 'notify_author_with_tbot', 20, 2 );
+add_action( 'wp_insert_comment', 'notify_author_admin_with_tbot', 20, 2 );
 
-function notify_author_with_tbot($commentID , $comment) {
+function notify_author_admin_with_tbot($commentID , $comment) {
+	$send_notify_comment_bot = 'https://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/send-notify-comment.php';
+	
 	if (get_comment($commentID) != $comment)
 		return;
 	$post = get_post( $comment->comment_post_ID );
@@ -11,6 +13,7 @@ function notify_author_with_tbot($commentID , $comment) {
 	// if comment author == post author
 	if ($author->user_email == $comment->comment_email)
 		return;
+
 
 	$data = [
 		'author_username' => $author->user_login,
@@ -22,5 +25,15 @@ function notify_author_with_tbot($commentID , $comment) {
 		'comment_id' => $commentID,
 	];
 
-	wp_remote_post( 'https://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/send-notify-comment.php', ['body' => $data] );
+	wp_remote_post( $send_notify_comment_bot, ['body' => $data] );
+
+
+
+	$super_admins = get_super_admins();
+	foreach ($super_admins as $admin) {
+		$data['author_username'] = $admin;
+		wp_remote_post( $send_notify_comment_bot, ['body' => $data] );
+	}
+
+	
 }
