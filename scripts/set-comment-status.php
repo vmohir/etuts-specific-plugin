@@ -9,11 +9,8 @@ extract($_GET);
 if ($comment_status == 'reply') {
 	if (!isset($_GET['comment_content']) || !isset($_GET['user_login']))
 		die;
-	echo "vahid";
 	$post_id = get_comment( $comment_id )->comment_post_ID;
-	echo $user_login;
 	$comment_author = get_user_by( 'login', $user_login );
-	echo $comment_author->ID;
 	$commentdata = [
 		'comment_post_ID' => $post_id,
 		'comment_author' => $comment_author->display_name,
