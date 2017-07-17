@@ -19,6 +19,8 @@ include('customize-bbpress.php');
 // customizing mycred
 include('customize-mycred.php');
 // on_new_post_published
+include('on-new-pending-post.php');
+// on_new_post_published
 include('on-new-post-publish.php');
 // on_new_comment_published
 include('on-new-comment.php');
