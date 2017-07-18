@@ -16,7 +16,6 @@ function notify_author_admin_with_tbot($commentID , $comment) {
 	$just_notif = ($comment->comment_approved == 1 || $comment->comment_approved == 'spam') ? true : false;
 
 	$data = [
-		'author_username' => $author->user_login,
 		'post_title' => $post->post_title,
 		'post_link' => get_post_permalink($post->ID),
 		'comment_content' => $comment->comment_content,
@@ -26,14 +25,17 @@ function notify_author_admin_with_tbot($commentID , $comment) {
 		'just_notif' => $just_notif,
 	];
 
-	wp_remote_post( $send_notify_comment_bot, ['body' => $data] );
 
-
-
-	$super_admins = get_super_admins();
-	foreach ($super_admins as $admin) {
+	$super_admins = get_users( ['role' => 'administrator']);
+	foreach ($super_admins as $i => $admin) {
+		$super_admins[$i] = $admin = $admin->user_login;
 		$data['author_username'] = $admin;
-		$data['comment_date'] .= ' ' . count($super_admins);
+		wp_remote_post( $send_notify_comment_bot, ['body' => $data] );
+	}
+
+
+	if (!in_array($author->user_login, $super_admins)) {
+		$data['author_username'] = $author->user_login;
 		wp_remote_post( $send_notify_comment_bot, ['body' => $data] );
 	}
 
