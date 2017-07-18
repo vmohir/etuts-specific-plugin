@@ -51,7 +51,7 @@ function load_mycred_images_in_post_hook_class()
             }
 
             // post is newly published
-            if (!($new_status == 'draft' && $old_status == 'draft' && $old_status != 'private')) {
+            if (!($new_status == 'publish' && $old_status != 'publish' && $old_status != 'private')) {
                 return;
             }
 
@@ -152,7 +152,7 @@ function load_mycred_word_count_in_post_hook_class()
             }
 
             // post is newly published
-            if (!($new_status == 'draft' && $old_status == 'draft' && $old_status != 'private')) {
+            if (!($new_status == 'publish' && $old_status != 'publish' && $old_status != 'private')) {
                 return;
             }
 
