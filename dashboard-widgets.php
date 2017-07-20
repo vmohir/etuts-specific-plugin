@@ -9,13 +9,19 @@ function dashboard_widgtes_setup_v() {
 	wp_add_dashboard_widget(
 		'new_authors_steps',
 		__( 'Welcome to etuts.ir', 'etuts-specific-plugin' ),
-		'new_authors_steps_functions'
+		'new_authors_steps_function'
 	);
 
 	wp_add_dashboard_widget(
 		'how_to_write_post',
 		__( 'How to write a post', 'etuts-specific-plugin' ),
-		'how_to_write_post_functions'
+		'how_to_write_post_function'
+	);
+
+	wp_add_dashboard_widget(
+		'faq_asked_questions_authors',
+		__( 'FAQ', 'etuts-specific-plugin' ),
+		'faq_asked_questions_authors_function'
 	);
 }
 add_action( 'wp_dashboard_setup', 'dashboard_widgtes_setup_v' );
@@ -23,7 +29,7 @@ add_action( 'wp_dashboard_setup', 'dashboard_widgtes_setup_v' );
 /**
  * Create the function to output the contents of our Dashboard Widget.
  */
-function new_authors_steps_functions() { ?>
+function new_authors_steps_function() { ?>
 	<p>به سایت etuts.ir خوش آمدید. اینجا بخش ادمین سایته. شما اکنون نویسنده ی سایت هستید. لطفا این مراحل را انجام دهید:</p>
 	<ol>
 		<li>وارد ربات تلگرام ما <a href="http://t.me/etutsbot" target="_blank">@etutsbot</a> شوید و دستور /aut_val را وارد کنید.</li>
@@ -32,11 +38,27 @@ function new_authors_steps_functions() { ?>
 	</ol>
 <?php }
 
-function how_to_write_post_functions() { ?>
-	<p>بزودی...</p>
+function how_to_write_post_function() { ?>
+	<div class="post-list-item">
+		<h2>آموزش مبتدی مطلب نوشتن</h2>
+		<p>در صورتی که با وردپرس آشنا نیستید، در <a href="http://etuts.ir/files/learn-authoring/">این لینک</a> می تونید آموزش نوشتن مطلب در وردپرس رو یاد بگیرین (کلا ۵ دقیقه وقت میگیره) این آموزش برای نسخه ی قبلی سایت etuts.ir آماده شده در نتیجه ممکنه بعضی چیزا تغییر کرده باشه.</p>
+	</div>
+	<h1>نکاتی که معمولا فراموش می شود:</h1>
+	<div class="post-list-item">
+		<h2>انتخاب به ترتیب دسته بندی ها</h2>
+		<img src="<?php echo plugin_dir_url(__FILE__); ?>images/dashboard_widgets/choose-category.jpg">
+		<p>وقتی دسته بندی مطلب رو انتخاب می کنید حتما دسته بندی مادر رو هم انتخب کنید.</p>
+	</div>
+	<div class="post-list-item">
+		<h2>تصاویر را وسط چین کنید</h2>
+		<img src="<?php echo plugin_dir_url(__FILE__); ?>images/dashboard_widgets/center-align-images.jpg">
+		<p>لطفا تمام تصاویری که در مطلب خود قرار می دهید را وسط چین کنید.</p>
+	</div>
 <?php }
 
-
+function faq_asked_questions_authors_function() { ?>
+	<p>در حال تکمیل...</p>
+<?php }
 
 /*
 	Disable Default Dashboard Widgets
