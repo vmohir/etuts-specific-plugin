@@ -67,7 +67,7 @@ function load_mycred_images_in_post_hook_class()
             }
 
             $attachments       = get_children(array('post_parent' => $ID, 'post_status' => 'inherit', 'post_type' => 'attachment', 'post_mime_type' => 'image', 'order' => 'ASC', 'orderby' => 'menu_order ID'));
-            $total_attachments = count($attachments);
+            $total_attachments = count($attachments) -1;
 
             if ($total_attachments == 0) {
                 return;
