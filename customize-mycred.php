@@ -62,12 +62,11 @@ function load_mycred_images_in_post_hook_class()
             // wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php');
             // Make sure this is unique event
             if ($this->core->has_entry('images_count_hook', $ID, $user_id)) {
-                // wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php');
                 return;
             }
 
             $attachments       = get_children(array('post_parent' => $ID, 'post_status' => 'inherit', 'post_type' => 'attachment', 'post_mime_type' => 'image', 'order' => 'ASC', 'orderby' => 'menu_order ID'));
-            $total_attachments = count($attachments) -1;
+            $total_attachments = count($attachments) - 1;
 
             if ($total_attachments == 0) {
                 return;
@@ -236,7 +235,7 @@ function load_mycred_aparat_movie_hook_class()
                 'id'       => 'aparat_movie_in_post',
                 'defaults' => array(
                     'aparat_movie' => array(
-                        'creds' => 1000,
+                        'creds' => 1100,
                         'log'   => '%plural% برای استفاده از فیلم آپارات',
                     ),
                 ),
@@ -257,6 +256,7 @@ function load_mycred_aparat_movie_hook_class()
             $ID        = $post->ID;
             $user_id   = $post->post_author;
             $post_type = $post->post_type;
+            $content   = $post->post_content;
 
             // Check for exclusions
             if ($this->core->exclude_user($user_id) === true) {
@@ -271,7 +271,6 @@ function load_mycred_aparat_movie_hook_class()
             if ($post_type != 'post') {
                 return;
             }
-
             // Make sure this is unique event
             if ($this->core->has_entry('aparat_movie_in_post', $ID, $user_id)) {
                 return;
@@ -286,7 +285,7 @@ function load_mycred_aparat_movie_hook_class()
                 'aparat_movie_in_post',
                 $user_id,
                 $this->prefs['aparat_movie']['creds'],
-                $this->prefs['aparat_movie']['log'] . " در " . $post->post_title,
+                $this->prefs['aparat_movie']['log'] . '' . $post->post_title,
                 $ID,
                 '',
                 $this->mycred_type
