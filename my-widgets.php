@@ -152,10 +152,58 @@ class pure_html_widget extends WP_Widget
 	}
 } // END
 
-// Register and load the widget
+class social_icons_widget extends WP_Widget
+{
+
+	public function __construct()
+	{
+		parent::__construct(
+			// Base ID of your widget
+			'social_icons_widget',
+
+			// Widget name will appear in UI
+			__('Social icons', 'etuts-specific-plugin'),
+
+			// Widget description
+			array('description' => __('Social icons', 'etuts-specific-plugin')));
+	}
+
+	// Creating widget front-end
+	public function widget($args, $instance)
+	{
+		extract($args);
+
+		echo $before_widget;
+		?>
+		<div style="text-align: center;"><a id="write-guest-post" href="http://etuts.ir/new-post" style="color: #ff3a3a;text-shadow: #ff3a3a;transition: all .4s 2s ease;" class="vmoh-banners" data-top="به اسم شما" data-bottom="بازدید بسیار" target="_blank"><i class="fa fa-pencil"></i><span>مطلب بنویسید</span></a><a id="ps-vid-tuts" href="http://etuts.ir/?p=10299" style="color: #ff7600;text-shadow: 0 5px 10px rgba(47,118,161,0.3);transition: all .4s 2s ease;" class="vmoh-banners" data-top="0 تا 100 فتوشاپ" data-bottom="فارسی" target="_blank"><span>فیلم آموزش فتوشاپ</span><i class="fa fa-paint-brush"></i></a><a id="web-design-vid-tuts" href="http://etuts.ir/?p=10323" style="color: #0084d2;text-shadow: 0 5px 10px rgba(47,118,161,0.3);transition: all .4s 2s ease;" class="vmoh-banners" data-top="طراحی سایت" data-bottom="فارسی" target="_blank"><i class="fa fa-html5"></i><span>فیلم آموزش طراحی وب</span></a><a id="ask-question-in-forum" href="http://etuts.ir/ask" style="color: #48ad26;text-shadow: 0 5px 10px rgba(72, 173, 38, 0.3);transition: all .4s 2s ease;" class="vmoh-banners" data-top="پرسش و پاسخ" data-bottom="تیم پاسخگویی" target="_blank"><span>سوالتان را از ما بپرسید</span><i class="fa fa-question"></i></a></div>
+		<?php
+		echo $after_widget;
+	}
+
+	// Widget Backend
+	public function form($instance)
+	{
+		// Widget admin form
+		?>
+		<p>
+		Social icons
+		</p>
+		<?php
+	}
+
+	// Updating widget replacing old instances with new
+	public function update($new_instance, $old_instance)
+	{
+		return $new_instance;
+	}
+} // END
+
+
+// Register and load the widgets
 function register_my_custom_widgets()
 {
 	register_widget('recent_posts_thumbnail_widget');
 	register_widget('pure_html_widget');
+	register_widget('social_icons_widget');
 }
 add_action('widgets_init', 'register_my_custom_widgets');
