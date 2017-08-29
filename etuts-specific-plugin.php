@@ -1,7 +1,11 @@
 <?php
 /*
 Plugin Name: specific plugin for etuts.ir
-Description: Etuts specific plugin
+Plugin URI: http://www.vahid-mohammadi.ir/
+Description: A plugin just for etuts.ir. Etuts specific plugin
+Version: 1.0
+Author: Vahid Mohammadi
+Author URI: http://www.vahid-mohammadi.ir/
 */
 
 // sidebar widgets
@@ -12,8 +16,6 @@ include('set-user-display-name.php');
 include('post-views-count.php');
 // customizing woocommerce
 include('customize-woocommerce.php');
-// change wordpress default email address
-// include('change-wordpress-default-email-address.php');
 // customizing bbpress
 include('customize-bbpress.php');
 // customizing mycred
@@ -32,12 +34,18 @@ include('add-bbpress-quick-topic-comment-form.php');
 include('bbpress-send-new-replies-to-topic-author.php');
 // Shortcodes
 include('my-shortcodes.php');
+// customize-wordpress-admin
+include('customize-wordpress-admin.php');
 // Dashboard widgets
 include('dashboard-widgets.php');
+// User custom profile
+include('customize-user-profiles.php');
 
 if (is_admin()) {
 	// customizing tinymce
 	include('customize-tinymce.php');
+	// for debuging use:
+	// wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php');
 }
 
 // load language files
@@ -45,4 +53,4 @@ function my_plugin_init() {
   load_plugin_textdomain( 'etuts-specific-plugin', false, 'etuts-specific-plugin/languages' );
 }
 add_action('init', 'my_plugin_init');
-?>
+

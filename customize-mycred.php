@@ -23,7 +23,7 @@ function load_mycred_images_in_post_hook_class()
                 'id'       => 'number_of_images_in_post',
                 'defaults' => array(
                     'image_count' => array(
-                        'creds' => 70,
+                        'creds' => 50,
                         'log'   => '%plural% برای محتوای مطلب شما',
                     ),
                 ),
@@ -59,7 +59,6 @@ function load_mycred_images_in_post_hook_class()
                 return;
             }
 
-            // wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php');
             // Make sure this is unique event
             if ($this->core->has_entry('images_count_hook', $ID, $user_id)) {
                 return;
@@ -159,10 +158,8 @@ function load_mycred_word_count_in_post_hook_class()
                 return;
             }
 
-            wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php');
             // Make sure this is unique event
             if ($this->core->has_entry('words_count_hook', $ID, $user_id)) {
-                wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php');
                 return;
             }
 
