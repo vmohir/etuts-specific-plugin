@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: etuts custom plugin\n"
-"POT-Creation-Date: 2017-07-03 13:39+0430\n"
-"PO-Revision-Date: 2017-07-03 13:39+0430\n"
+"POT-Creation-Date: 2017-08-30 03:11+0430\n"
+"PO-Revision-Date: 2017-08-30 03:12+0430\n"
 "Last-Translator: \n"
 "Language-Team: Vahid Mohammadi <email@vmoh.ir>\n"
 "Language: fa_IR\n"
@@ -45,34 +45,81 @@ msgstr ""
 "یک پاسخ جدید به تاپیک شما\n"
 "برای دیدن این پاسخ، لینک زیر را باز کنید\n"
 
-#: customize-mycred.php:92 customize-mycred.php:189 customize-mycred.php:296
-#: customize-mycred.php:379
+#: customize-mycred.php:97 customize-mycred.php:201 customize-mycred.php:303
 msgid "Log template"
-msgstr ""
+msgstr "تمپلیت لاگ"
 
-#: customize-mycred.php:368
-msgid "Post View"
-msgstr "بازدید مطلب"
+#: customize-woocommerce.php:32
+msgid "Tooman Iran"
+msgstr "تومان ایران"
 
-#: customize-mycred.php:374
-msgid "Limit"
-msgstr "محدودیت"
+#: dashboard-widgets.php:12
+msgid "Welcome to etuts.ir"
+msgstr "به etuts.ir خوش آمدید"
 
-#: customize-woocommerce.php:7
-msgid "تومان ایران"
-msgstr ""
+#: dashboard-widgets.php:18
+msgid "How to write a post"
+msgstr "چگونه مطلب بنویسم؟"
 
-#: my-shortcodes.php:8
+#: dashboard-widgets.php:24
+msgid "FAQ"
+msgstr "سوالات متداول نویسندگان"
+
+#: dashboard-widgets.php:30
+msgid "Author information"
+msgstr "اطلاعات شما"
+
+#: dashboard-widgets.php:36
+msgid "Terms and rules"
+msgstr "قوانین و شرایط"
+
+#: my-shortcodes.php:14
 msgid "you must be logged in. Please login/signup first"
 msgstr "شما باید عضو سایت باشید. لطفا وارد/عضو شوید"
 
-#: my-shortcodes.php:16
+#: my-shortcodes.php:24
 msgid "To signup as an author, Press the following button"
 msgstr "برای عضویت به عنوان نویسنده، از این دکمه استفاده کنید."
 
-#: my-shortcodes.php:17
+#: my-shortcodes.php:26
 msgid "Sign me up as author"
 msgstr "ثبت نام به عنوان نویسنده"
+
+#: my-widgets.php:12
+msgid "Recent posts with thumbnail"
+msgstr "آخرین مطالب با عکس"
+
+#: my-widgets.php:15
+msgid "Recent posts thumb widget"
+msgstr "ابزارک آخرین مطالب با عکس"
+
+#: my-widgets.php:69
+msgid "Recent posts"
+msgstr "آخرین مطالب"
+
+#: my-widgets.php:74
+msgid "Title:"
+msgstr "عنوان: "
+
+#: my-widgets.php:99 my-widgets.php:102
+msgid "Pure HTML"
+msgstr "HTML خالص"
+
+#: my-widgets.php:130
+msgid "css-class"
+msgstr "کلاس css"
+
+#: my-widgets.php:135
+msgid "CSS Class:"
+msgstr "کلاس CSS"
+
+#: my-widgets.php:139
+msgid "Pure HTML:"
+msgstr "HTML:"
+
+#: my-widgets.php:165 my-widgets.php:168
+msgid "Social icons"
+msgstr "آیکون های اجتماعی"
 
 #: post-views-count.php:9
 msgid "0 view"
@@ -86,21 +133,11 @@ msgstr " بازدید"
 msgid "Send to channel"
 msgstr "کانال"
 
-#: show-recent-posts-widget.php:12
-msgid "Recent posts with thumbnail"
-msgstr "آخرین مطالب با عکس"
+#~ msgid "Post View"
+#~ msgstr "بازدید مطلب"
 
-#: show-recent-posts-widget.php:15
-msgid "Recent posts thumb widget"
-msgstr "ابزارک آخرین مطالب با عکس"
-
-#: show-recent-posts-widget.php:67
-msgid "Recent posts"
-msgstr "آخرین مطالب"
-
-#: show-recent-posts-widget.php:72
-msgid "Title:"
-msgstr "عنوان: "
+#~ msgid "Limit"
+#~ msgstr "محدودیت"
 
 #~ msgid "username"
 #~ msgstr "نام کاربری"

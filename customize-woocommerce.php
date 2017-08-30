@@ -29,7 +29,7 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
     add_filter('woocommerce_currencies', 'add_my_currency');
     function add_my_currency($currencies)
     {
-        $currencies['IRT'] = __('تومان ایران', 'woocommerce');
+        $currencies['IRT'] = __('Tooman Iran', 'woocommerce');
         return $currencies;
     }
     add_filter('woocommerce_currency_symbol', 'add_my_currency_symbol', 10, 2);
