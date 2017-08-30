@@ -16,7 +16,6 @@ class recent_posts_thumbnail_widget extends WP_Widget
 	}
 
 	// Creating widget front-end
-	// This is where the action happens
 	public function widget($args, $instance)
 	{
 		$title = apply_filters('widget_title', $instance['title']);
@@ -84,7 +83,7 @@ class recent_posts_thumbnail_widget extends WP_Widget
 		$instance['title'] = (!empty($new_instance['title'])) ? strip_tags($new_instance['title']) : '';
 		return $instance;
 	}
-} // END
+}
 
 class pure_html_widget extends WP_Widget
 {
@@ -150,7 +149,7 @@ class pure_html_widget extends WP_Widget
 		$instance['pure_html_content'] = (!empty($new_instance['pure_html_content'])) ? $new_instance['pure_html_content'] : '';
 		return $instance;
 	}
-} // END
+}
 
 class social_icons_widget extends WP_Widget
 {
@@ -196,7 +195,73 @@ class social_icons_widget extends WP_Widget
 	{
 		return $new_instance;
 	}
-} // END
+}
+
+class quick_report_widget extends WP_Widget
+{
+
+	public function __construct()
+	{
+		parent::__construct(
+			// Base ID of your widget
+			'quick_report_widget',
+
+			// Widget name will appear in UI
+			__('Quick report form', 'etuts-specific-plugin'),
+
+			// Widget description
+			array('description' => __('Quick report form', 'etuts-specific-plugin')));
+	}
+
+	// Creating widget front-end
+	public function widget($args, $instance)
+	{
+		extract($args);
+		$title = apply_filters('widget_title', $instance['title']);
+
+		// before and after widget arguments are defined by themes
+		// before widget
+		echo $before_widget;
+		if (!empty($title)) {
+			echo $before_title . $title . $after_title;
+		}
+		?>
+		<div>
+			<form action="<?php echo plugin_dir_url( __FILE__ ) .'scripts/quick-report-form.php' ?>" method="POST" id="quick-report-form" class="compact-form">
+			<?php var_export(get_userdata( 1 ), true); ?>
+				<textarea name="message_text" id="" cols="30" rows="4"></textarea>
+				<input name="submite" type="submit" value="<?php _e('submit', 'etuts-specific-plugin'); ?>">
+			</form>
+		</div>
+		<?php
+		echo $after_widget;
+	}
+
+	// Widget Backend
+	public function form($instance)
+	{
+		if (isset($instance['title'])) {
+			$title = $instance['title'];
+		} else {
+			$title = __('Quick reply form', 'etuts-specific-plugin');
+		}
+		// Widget admin form
+		?>
+		<p>
+			<label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Title:');?></label>
+			<input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($title); ?>" />
+		</p>
+		<?php
+	}
+
+	// Updating widget replacing old instances with new
+	public function update($new_instance, $old_instance)
+	{
+		$instance          = array();
+		$instance['title'] = (!empty($new_instance['title'])) ? strip_tags($new_instance['title']) : '';
+		return $instance;
+	}
+}
 
 
 // Register and load the widgets
@@ -205,5 +270,6 @@ function register_my_custom_widgets()
 	register_widget('recent_posts_thumbnail_widget');
 	register_widget('pure_html_widget');
 	register_widget('social_icons_widget');
+	register_widget('quick_report_widget');
 }
 add_action('widgets_init', 'register_my_custom_widgets');

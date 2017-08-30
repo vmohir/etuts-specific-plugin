@@ -25,6 +25,8 @@ function authorship_signup_form_shortcode( $atts ) {
 			}
 			$output .= '<input name="submit" type="submit" value="'.__('Sign me up as author','etuts-specific-plugin').'" />
 			</form>';
+		} else {
+			$output .= __( 'You\'re already an author', 'etuts-specific-plugin' );
 		}
 	}
 
