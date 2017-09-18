@@ -1,14 +1,14 @@
 <?php 
-// add_action(  'pending_to_publish',  'on_new_post_published', 20, 1 );
-// add_action(  'draft_to_publish',  'on_new_post_published', 20, 1 );
-add_action(  'future_to_publish',  'on_scheduled_post_published', 20, 1 );
-// add_action(  'publish_to_publish',  'on_scheduled_post_published', 20, 1 );
-// add_action( 'transition_post_status', 'on_new_post_published', 20, 3 );
-// add_action(  'draft_to_draft',  'on_new_post_published', 20, 1 ); // debug
-function on_scheduled_post_published($post) {
-	on_new_post_published('publish', 'future', $post);
+// add_action(  'pending_to_publish',  'send_post_to_tbot_new_post_published', 20, 1 );
+// add_action(  'draft_to_publish',  'send_post_to_tbot_new_post_published', 20, 1 );
+add_action(  'future_to_publish',  'send_post_to_tbot_scheduled_post_published', 20, 1 );
+// add_action(  'publish_to_publish',  'send_post_to_tbot_scheduled_post_published', 20, 1 );
+// add_action( 'transition_post_status', 'send_post_to_tbot_new_post_published', 20, 3 );
+// add_action(  'draft_to_draft',  'send_post_to_tbot_new_post_published', 20, 1 ); // debug
+function send_post_to_tbot_scheduled_post_published($post) {
+	send_post_to_tbot_new_post_published('publish', 'future', $post);
 }
-function on_new_post_published( $new_status, $old_status, $post) {
+function send_post_to_tbot_new_post_published( $new_status, $old_status, $post) {
 	if ($new_status != 'publish' || $old_status != 'future')
 		return;
 	$id = $post->ID;

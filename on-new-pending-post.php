@@ -1,10 +1,10 @@
 <?php 
-// add_action(  'pending_to_publish',  'on_new_post_pending', 20, 1 );
-// add_action(  'draft_to_publish',  'on_new_post_pending', 20, 1 );
-add_action( 'transition_post_status', 'on_new_post_pending', 20, 3 );
-// add_action(  'draft_to_draft',  'on_new_post_pending', 20, 1 ); // debug
+// add_action(  'pending_to_publish',  'notify_admins_with_tbot_new_pending_post', 20, 1 );
+// add_action(  'draft_to_publish',  'notify_admins_with_tbot_new_pending_post', 20, 1 );
+add_action( 'transition_post_status', 'notify_admins_with_tbot_new_pending_post', 20, 3 );
+// add_action(  'draft_to_draft',  'notify_admins_with_tbot_new_pending_post', 20, 1 ); // debug
 
-function on_new_post_pending( $new_status, $old_status, $post) {
+function notify_admins_with_tbot_new_pending_post( $new_status, $old_status, $post) {
 	if ($new_status != 'pending' || $old_status == 'pending')
 		return;
 

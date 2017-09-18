@@ -22,7 +22,7 @@ function update_reply( $reply_id = 0, $topic_id = 0, $forum_id = 0, $anonymous_d
 			$blog_name     = wp_specialchars_decode( get_option( 'blogname' ), ENT_QUOTES );
 
 			$email_subject = $blog_name . ': ' . __( 'New reply to your topic', 'etuts' ) . '"' . $topic_title . '"';
-			$email_content = __( "New reply to your topic\nIn order to view the reply, open the bellow link\n", 'etuts' ) . $reply_url;
+			$email_content = __( "New reply to your topic\nIn order to view the reply, open the bellow link\n", 'etuts-specific-plugin' ) . $reply_url;
 
 			wp_mail( $author_email, $email_subject, $email_content );
 		}

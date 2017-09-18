@@ -19,7 +19,7 @@ if ($comment_status == 'reply') {
 		'comment_parent' => $comment_id,
 		'comment_content' => $comment_content,
 		'user_id' => $comment_author->ID,
-		'comment_approved' => 0,
+		'comment_approved' => 1,
 	];
 	wp_new_comment( $commentdata );
 } else {

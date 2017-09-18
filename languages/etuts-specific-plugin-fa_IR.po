@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: etuts custom plugin\n"
-"POT-Creation-Date: 2017-08-30 03:11+0430\n"
-"PO-Revision-Date: 2017-08-30 03:12+0430\n"
+"POT-Creation-Date: 2017-08-30 05:53+0430\n"
+"PO-Revision-Date: 2017-08-30 05:54+0430\n"
 "Last-Translator: \n"
 "Language-Team: Vahid Mohammadi <email@vmoh.ir>\n"
 "Language: fa_IR\n"
@@ -85,6 +85,10 @@ msgstr "برای عضویت به عنوان نویسنده، از این دکم�
 msgid "Sign me up as author"
 msgstr "ثبت نام به عنوان نویسنده"
 
+#: my-shortcodes.php:29
+msgid "You're already an author"
+msgstr "شما الآن نویسنده هستید!"
+
 #: my-widgets.php:12
 msgid "Recent posts with thumbnail"
 msgstr "آخرین مطالب با عکس"
@@ -93,33 +97,45 @@ msgstr "آخرین مطالب با عکس"
 msgid "Recent posts thumb widget"
 msgstr "ابزارک آخرین مطالب با عکس"
 
-#: my-widgets.php:69
+#: my-widgets.php:68
 msgid "Recent posts"
 msgstr "آخرین مطالب"
 
-#: my-widgets.php:74
+#: my-widgets.php:73 my-widgets.php:251
 msgid "Title:"
 msgstr "عنوان: "
 
-#: my-widgets.php:99 my-widgets.php:102
+#: my-widgets.php:98 my-widgets.php:101
 msgid "Pure HTML"
 msgstr "HTML خالص"
 
-#: my-widgets.php:130
+#: my-widgets.php:129
 msgid "css-class"
 msgstr "کلاس css"
 
-#: my-widgets.php:135
+#: my-widgets.php:134
 msgid "CSS Class:"
 msgstr "کلاس CSS"
 
-#: my-widgets.php:139
+#: my-widgets.php:138
 msgid "Pure HTML:"
 msgstr "HTML:"
 
-#: my-widgets.php:165 my-widgets.php:168
+#: my-widgets.php:164 my-widgets.php:167
 msgid "Social icons"
 msgstr "آیکون های اجتماعی"
+
+#: my-widgets.php:210 my-widgets.php:213
+msgid "Quick report form"
+msgstr "فرم گزارش اشکال"
+
+#: my-widgets.php:233
+msgid "submit"
+msgstr "ارسال"
+
+#: my-widgets.php:246
+msgid "Quick reply form"
+msgstr ""
 
 #: post-views-count.php:9
 msgid "0 view"
@@ -132,6 +148,14 @@ msgstr " بازدید"
 #: publish-to-channel.php:6
 msgid "Send to channel"
 msgstr "کانال"
+
+#: scripts/quick-report-form.php:7
+msgid "fill in the form"
+msgstr "لطفا فرم را پر کنید"
+
+#: scripts/quick-report-form.php:11
+msgid "Quick report form message"
+msgstr "یک پیام از فرم گزارش اشکال"
 
 #~ msgid "Post View"
 #~ msgstr "بازدید مطلب"

@@ -243,7 +243,7 @@ class quick_report_widget extends WP_Widget
 		if (isset($instance['title'])) {
 			$title = $instance['title'];
 		} else {
-			$title = __('Quick reply form', 'etuts-specific-plugin');
+			$title = __('Quick report form', 'etuts-specific-plugin');
 		}
 		// Widget admin form
 		?>
