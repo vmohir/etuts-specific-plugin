@@ -40,6 +40,10 @@ include('customize-wordpress-admin.php');
 include('dashboard-widgets.php');
 // User custom profile
 include('customize-user-profiles.php');
+// email templates:
+include('wordpress-email.php');
+include('email-temp/email-footer.php');
+include('email-temp/email-header.php');
 
 if (is_admin()) {
 	// customizing tinymce

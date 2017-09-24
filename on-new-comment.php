@@ -15,6 +15,7 @@ function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
     $author = get_userdata($post->post_author);
     $parent_comment = $comment->comment_parent;
 
+
     if ($comment->comment_approved == 'spam') {
         return;
     }
@@ -31,6 +32,7 @@ function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
             'comment_author' => $parent_comment->comment_author,
         ];
     }
+    
 
     $data = [
         'post_title'     => $post->post_title,
@@ -44,12 +46,14 @@ function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
         'parent_comment' => $parent_comment_info,
     ];
 
+
     $super_admins = get_users(['role' => 'administrator']);
     foreach ($super_admins as $i => $admin) {
         $super_admins[$i]        = $admin        = $admin->user_login;
         $data['author_username'] = $admin;
         wp_remote_post($send_notify_comment_bot, ['body' => $data]);
     }
+
 
     if ($send_to_author && !in_array($author->user_login, $super_admins)) {
         $data['author_username'] = $author->user_login;
@@ -59,26 +63,27 @@ function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
 }
 function notify_replied_comments_with_email($commentID, $comment)
 {
-    wp_mail('vahidm1467@gmail.com', 'jsj', 'wjelfk');
-    return;
     if (get_comment($commentID) != $comment) {
         return;
     }
+    $post_id = $comment->comment_post_ID;
+    $comment_link = get_comment_link( $comment );
+    $parent = get_comment($comment->comment_parent);
+    $author = ($parent->comment_author == '') ? __('unknown','etuts-specific-plugin') : $parent->comment_author;
+    $email = $parent->comment_author_email;
 
     $email_subject = "etuts.ir - یک کامنت در پاسخ به کامنت شما";
 
     // message content
-    $message = email_template_header($email_subject);
-    $message .= '<p>It likes like you (hopefully) want to reset your password for your etuts.ir account.</p>';
-    $message .= email_template_footer();
+    $header = email_template_header($email_subject);
+    $footer = email_template_footer();
+    
 
-    wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php?debug=Fewf');
-    wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php?debug=' . 'we;fjlk');
-    wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php?debug=' . $message);
-    $parent = get_comment($comment->comment_parent);
-    wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php?debug=Fewf');
+    $message =  $header .
+                '<p>به دیدگاه شما در سایت etuts.ir پاسخ داده شده.</p>' .
+                '<p>این پاسخ از طرف «'. $author .'» دریافت می کنید</p>' .
+                '<p style="text-align:center"><a href="'. $comment_link .'">مشاهده ی کامنند</a></p>' .
+                $footer;
 
-    $email = $parent->comment_author_email;
-    wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php?debug=' . var_export([$email, $email_subject, $message], true));
     wp_mail($email, $email_subject, $message);
 }

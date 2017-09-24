@@ -1,26 +1,11 @@
 <?php
 
-// change wordpress email address
-function change_wp_mail_from_v($email)
-{
-    return "noreply@etuts.ir";
-}
-add_filter("wp_mail_from", "change_wp_mail_from_v");
-
-// change wordpress email from name
-function change_wp_mail_from_name_v($from_name)
-{
-    return "etuts.ir - دنیای آموزش های تکنولوژی";
-}
-add_filter("wp_mail_from_name", "change_wp_mail_from_name_v");
-
 // change wordpress email content type
-function change_wp_mail_content_type()
-{
+function wpse27856_set_content_type(){
     return "text/html";
 }
-add_filter("wp_mail_content_type", "change_wp_mail_content_type");
-
+add_filter( 'wp_mail_content_type','wpse27856_set_content_type' );
+/*
 // The email after the user registeration (pluggable function)
 function wp_new_user_notification($user_id, $plaintext_pass)
 {
@@ -31,9 +16,8 @@ function wp_new_user_notification($user_id, $plaintext_pass)
 
     $email_subject = "Welcome to etuts.ir!";
 
-    ob_start();
-
-    include "email-temp/email-header.php";
+    $message = email_template_header($email_subject);
+    $message .= email_template_footer();
 
     ?>
 
@@ -101,4 +85,3 @@ function my_awesome_retrieve_password_message($content, $key)
 	return $message;
 }
 
-?>
