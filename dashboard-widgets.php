@@ -153,7 +153,6 @@ Disable Default Dashboard Widgets
  */
 function disable_default_dashboard_widgets_v() {
 	global $wp_meta_boxes;
-	// wp..
 	unset($wp_meta_boxes['dashboard']['normal']['core']['dashboard_activity']); // fa'aliat
 	unset($wp_meta_boxes['dashboard']['normal']['core']['dashboard_right_now']); // dar yek negah
 	// unset($wp_meta_boxes['dashboard']['normal']['core']['dashboard_recent_comments']);
