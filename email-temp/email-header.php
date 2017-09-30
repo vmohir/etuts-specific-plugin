@@ -19,7 +19,6 @@ function email_template_header($email_subject) {
                     <h1 style="padding:10px 0 15px 0; font-family:tahoma, sans-serif;font-weight:500;font-size:26px;color:#000;border-bottom:1px solid #bbb;text-align:center">
                         '. $email_subject . '
                     </h1>
+                    <div style="direction: rtl" dir="rtl">
     ';
-
 }
-

@@ -82,7 +82,7 @@ function notify_replied_comments_with_email($commentID, $comment)
     $message =  $header .
                 '<p>به دیدگاه شما در سایت etuts.ir پاسخ داده شده.</p>' .
                 '<p>این پاسخ از طرف «'. $author .'» دریافت می کنید</p>' .
-                '<p style="text-align:center"><a href="'. $comment_link .'">مشاهده ی کامنند</a></p>' .
+                '<p style="text-align:center"><a href="'. $comment_link .'">مشاهده</a></p>' .
                 $footer;
 
     wp_mail($email, $email_subject, $message);
