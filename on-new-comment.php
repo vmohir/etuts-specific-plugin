@@ -67,6 +67,9 @@ function notify_replied_comments_with_email($commentID, $comment)
         return;
     }
     $post_id = $comment->comment_post_ID;
+    $post = get_post( $post_id );
+    $post_title = $post->post_title;
+    $comment_content = $comment->comment_content;
     $comment_link = get_comment_link( $comment );
     $parent = get_comment($comment->comment_parent);
     $author = ($parent->comment_author == '') ? __('unknown','etuts-specific-plugin') : $parent->comment_author;
@@ -80,8 +83,10 @@ function notify_replied_comments_with_email($commentID, $comment)
     
 
     $message =  $header .
-                '<p>به دیدگاه شما در سایت etuts.ir پاسخ داده شده.</p>' .
-                '<p>این پاسخ از طرف «'. $author .'» دریافت می کنید</p>' .
+                '<h3>در مطلب «'.$post_title.'» به این دیدگاه شما پاسخ داده شده.</h3>' .
+                '<h4>دیدگاه شما:</h4>'.
+                '<p style="padding: 20px; background: #eee">' . $comment_content . '</p>'.
+                '<p>این پاسخ را از طرف «'. $author .'» دریافت می کنید. برای مشاهده ی کامنت، روی لینک زیر کلیک کنید:</p>' .
                 '<p style="text-align:center"><a href="'. $comment_link .'">مشاهده</a></p>' .
                 $footer;
 
