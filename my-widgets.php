@@ -237,6 +237,7 @@ class quick_report_widget extends WP_Widget
 				<?php var_export(get_userdata(1), true);?>
 				<textarea name="message_text" id="" cols="30" rows="4"></textarea>
 				<input name="submite" type="submit" value="<?php _e('submit', 'etuts-specific-plugin');?>">
+				<input type="text" name="spamtrap" style="display: none;">
 			</form>
 		</div>
 		<?php

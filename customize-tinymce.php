@@ -26,17 +26,22 @@ add_filter('mce_buttons_2','myplugin_tinymce_buttons_2');
 // In wordpress editor, make Wordpress category chooser parent toggler
 function super_category_toggler() { ?>
 	<script>
-		var $cat_mothers = jQuery("#categorychecklist .selectit input");
-		jQuery("#categorychecklist .children").hide();
-		$cat_mothers.change(function() {
-		    var $chk = jQuery(this);
-		    var $children = $chk.parent().siblings(".children");
-		    var ischecked = $chk.is(":checked");
+		var $cats_input = jQuery("#categorychecklist .selectit input");
+		var $all_children = jQuery("#categorychecklist .children");
+		$all_children.hide();
+		var $checked_inputs = jQuery("#categorychecklist .selectit input:checked");
+		$checked_inputs.parent().siblings(".children").show();
+		$cats_input.change(function() {
+		    var $the_input = jQuery(this);
+		    var $children = $the_input.parent().siblings(".children");
+		    var ischecked = $the_input.is(":checked");
 		    if (!ischecked) {
 		    	$children.find("input:checked").attr("checked", false);
 		    	$children.find(".children").hide();
+		    	$children.hide();
+		    } else {
+		    	$children.show();
 		    }
-		    $children.toggle();
 		});
 	</script>
 <?php }
