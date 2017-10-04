@@ -42,9 +42,9 @@ add_action('wp_dashboard_setup', 'dashboard_widgtes_setup_v');
  * Create the function to output the contents of our Dashboard Widget.
  */
 function new_authors_steps_function() {
-	$user_id = get_current_user_id();
-	$user = get_userdata($user_id);
-	$start_arg = http_build_query(['start'=>'aut_'.$user->user_login]);
+	$user_id   = get_current_user_id();
+	$user      = get_userdata($user_id);
+	$start_arg = http_build_query(['start' => 'aut' . '_' . $user->user_login . '_' . $user->user_email . '_' . $user->first_name . '_' . $user->last_name]);
 	?>
 	<p>شما اکنون نویسنده ی سایت هستید. لطفا این مراحل را انجام دهید:</p>
 	<ol>
