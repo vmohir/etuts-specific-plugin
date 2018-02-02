@@ -114,7 +114,28 @@ function author_information_function()
         <tr>
             <td colspan="2">
                 <span class="right-icon just-text-icon text-blue">$</span>
-                <a href="<?php echo plugin_dir_url( __FILE__ ).'scripts/checkout-author.php?user_id='.$user_id; ?>" class="button button-primary" style="float:left">تسویه</a>
+                <div style="float:left">
+                    <form action="<?php echo plugin_dir_url( __FILE__ ).'scripts/checkout-author.php' ?>" method="POST">
+                        <input id="bank-account-input" onchange="check_show_checkout_button" type="text" name="bank_account" value="<?php echo get_user_meta($user_id, 'bank_account', 'true'); ?>" placeholder="شماره کارت بانکی" required>
+                        <input type="hidden" name="user_id" value="<?php echo $user_id; ?>">
+                        <input id="checkout-submit-button" class="button button-primary" type="submit" value="تسویه">
+                    </form>
+                    <script>
+                        function check_show_checkout_button() {
+                            var checkout_submit_button = document.getElementById('checkout-submit-button');
+                            var bank_account_input = document.getElementById('bank-account-input');
+                            var bank_account = bank_account_input.value;
+                            if (bank_account.length === 16) {
+                                checkout_submit_button.disabled = true;
+                            } else {
+                                checkout_submit_button.disabled = false;
+                            }
+                        }
+                        document.onload(function() {
+                            check_show_checkout_button()
+                        });
+                    </script>
+                </div>
                 <h2 class="top-info"><?php echo do_shortcode('[mycred_my_balance]'); ?></h2>
                 <div class="bellow-desc">حقوق</div>
             </td>
