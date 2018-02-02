@@ -1,10 +1,11 @@
-<?php 
+<?php
 
 // this script will send the post to telegram channel
 
-if (!isset($_GET['post_id']))
-	die;
-require_once( explode( "wp-content" , __FILE__ )[0] . "wp-load.php" );
+if (!isset($_GET['post_id'])) {
+    die;
+}
+require_once( explode( "wp-content", __FILE__ )[0] . "wp-load.php" );
 
 $id = $_GET['post_id'];
 $post = get_post( $id );
