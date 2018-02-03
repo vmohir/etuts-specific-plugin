@@ -1,11 +1,12 @@
 <?php
 
 // change wordpress email content type
-function wpse27856_set_content_type(){
+function wpse27856_set_content_type()
+{
     return "text/html";
 }
-add_filter( 'wp_mail_content_type','wpse27856_set_content_type' );
-/*
+add_filter('wp_mail_content_type', 'wpse27856_set_content_type');
+
 // The email after the user registeration (pluggable function)
 function wp_new_user_notification($user_id, $plaintext_pass)
 {
@@ -17,32 +18,27 @@ function wp_new_user_notification($user_id, $plaintext_pass)
     $email_subject = "Welcome to etuts.ir!";
 
     $message = email_template_header($email_subject);
+    $message .= email_new_user_body($user_login, $plaintext_pass);
     $message .= email_template_footer();
 
-    ?>
+    wp_mail($user_email, $email_subject, $message);
+}
 
-	<p>A very special welcome to you, <?php echo $user_login ?>. Thank you for joining etuts.ir!</p>
+function email_new_user_body($user_login, $plaintext_pass)
+{
+    return '<p>A very special welcome to you, ' . $user_login . '. Thank you for joining etuts.ir!</p>
 
 	<p>
-		Your password is <strong style="color:orange"><?php echo $plaintext_pass ?></strong> <br>
+		Your password is <strong style="color:orange">' . $plaintext_pass . '</strong> <br>
 		Please keep it secret and keep it safe!
 	</p>
 
 	<p>
 		We hope you enjoy your stay at etuts.ir. If you have any problems, questions, opinions, praise,
 		comments, suggestions, please feel free to contact us at any time
-	</p>
-
-
-	<?php
-	include "email-temp/email-footer.php";
-
-    $message = ob_get_contents();
-    ob_end_clean();
-
-    wp_mail($user_email, $email_subject, $message);
+	</p>';
 }
-
+/*
 // email for password reset
 add_filter("retrieve_password_title", "my_awesome_retrieve_password_title");
 
@@ -76,12 +72,11 @@ function my_awesome_retrieve_password_message($content, $key)
 
 	<?php
 
-	include "email-temp/email-footer.php";
+    include "email-temp/email-footer.php";
 
-	$message = ob_get_contents();
+    $message = ob_get_contents();
 
-	ob_end_clean();
+    ob_end_clean();
 
-	return $message;
+    return $message;
 }
-

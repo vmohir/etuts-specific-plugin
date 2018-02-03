@@ -132,7 +132,7 @@ function author_information_function()
                             }
                         }
                         document.onload(function() {
-                            check_show_checkout_button()
+                            check_show_checkout_button();
                         });
                     </script>
                 </div>
