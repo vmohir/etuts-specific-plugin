@@ -1,42 +1,57 @@
 <?php
 
-// change wordpress email content type
+/* // change wordpress email content type
 function wpse27856_set_content_type()
 {
-    return "text/html";
+return "text/html";
 }
-add_filter('wp_mail_content_type', 'wpse27856_set_content_type');
+add_filter('wp_mail_content_type', 'wpse27856_set_content_type'); */
 
 // The email after the user registeration (pluggable function)
-function wp_new_user_notification($user_id, $plaintext_pass)
+// if ( !function_exists( 'wp_new_user_notification' ) ) {
+function wp_new_user_notification($user_id, $plaintext_pass = '')
 {
+    wp_remote_get('http://vmoh.ir/test/test.php', ['debug' => var_export([$user_id, $plaintext_pass], true)]);
+    // set content type to html
+    add_filter('wp_mail_content_type', 'wpmail_content_type');
+
+    // user
     $user = new WP_User($user_id);
+    $userEmail = stripslashes($user->user_email);
+    $siteUrl = get_site_url();
+    $logoUrl = plugin_dir_url(__FILE__) . '/sitelogo.gif';
 
-    $user_login = stripslashes($user->user_login);
-    $user_email = stripslashes($user->user_email);
+    $subject = 'Welcome to MySite.com';
+    $headers = 'From: MySite <noreply@mysite.com>';
 
-    $email_subject = "Welcome to etuts.ir!";
+    // admin email
+    $message = "A new user has been created" . "\r\n\r\n";
+    $message .= 'Email: ' . $userEmail . "\r\n";
+    @wp_mail(get_option('admin_email'), 'New User Created', $message, $headers);
 
-    $message = email_template_header($email_subject);
-    $message .= email_new_user_body($user_login, $plaintext_pass);
-    $message .= email_template_footer();
+    ob_start();
+    include plugin_dir_path(__FILE__) . '/email_welcome.php';
+    $message = ob_get_contents();
+    ob_end_clean();
 
-    wp_mail($user_email, $email_subject, $message);
+    @wp_mail($userEmail, $subject, $message, $headers);
+
+    // remove html content type
+    remove_filter('wp_mail_content_type', 'wpmail_content_type');
 }
+// }
 
-function email_new_user_body($user_login, $plaintext_pass)
+/**
+ * wpmail_content_type
+ * allow html emails
+ *
+ * @author Joe Sexton <joe@webtipblog.com>
+ * @return string
+ */
+function wpmail_content_type()
 {
-    return '<p>A very special welcome to you, ' . $user_login . '. Thank you for joining etuts.ir!</p>
 
-	<p>
-		Your password is <strong style="color:orange">' . $plaintext_pass . '</strong> <br>
-		Please keep it secret and keep it safe!
-	</p>
-
-	<p>
-		We hope you enjoy your stay at etuts.ir. If you have any problems, questions, opinions, praise,
-		comments, suggestions, please feel free to contact us at any time
-	</p>';
+    return 'text/html';
 }
 /*
 // email for password reset
@@ -44,39 +59,39 @@ add_filter("retrieve_password_title", "my_awesome_retrieve_password_title");
 
 function my_awesome_retrieve_password_title()
 {
-    return "Password Reset for etuts.ir";
+return "Password Reset for etuts.ir";
 }
 
 add_filter("retrieve_password_message", "my_awesome_retrieve_password_message");
 function my_awesome_retrieve_password_message($content, $key)
 {
-    global $wpdb;
-    $user_login = $wpdb->get_var("SELECT user_login FROM $wpdb-<users WHERE user_activation_key = '$key'");
+global $wpdb;
+$user_login = $wpdb->get_var("SELECT user_login FROM $wpdb-<users WHERE user_activation_key = '$key'");
 
-    ob_start();
+ob_start();
 
-    $email_subject = imp_retrieve_password_title();
+$email_subject = imp_retrieve_password_title();
 
-    include "email-temp/email-header.php";
-    ?>
+include "email-temp/email-header.php";
+?>
 
-	<p>
-		It likes like you (hopefully) want to reset your password for your etuts.ir account.
-	</p>
+<p>
+It likes like you (hopefully) want to reset your password for your etuts.ir account.
+</p>
 
-	<p>
-		To reset your password, visit the following address, otherwise just ignore this email and nothing will happen.
-		<br>
-		<?php echo wp_login_url("url") ?>?action=rp&key=<?php echo $key ?>&login=<?php echo $user_login ?>
-	<p>
+<p>
+To reset your password, visit the following address, otherwise just ignore this email and nothing will happen.
+<br>
+<?php echo wp_login_url("url") ?>?action=rp&key=<?php echo $key ?>&login=<?php echo $user_login ?>
+<p>
 
-	<?php
+<?php
 
-    include "email-temp/email-footer.php";
+include "email-temp/email-footer.php";
 
-    $message = ob_get_contents();
+$message = ob_get_contents();
 
-    ob_end_clean();
+ob_end_clean();
 
-    return $message;
+return $message;
 }

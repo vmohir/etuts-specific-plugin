@@ -40,10 +40,12 @@ include 'customize-wordpress-admin.php';
 include 'dashboard-widgets.php';
 // User custom profile
 include 'customize-user-profiles.php';
+// Custom Registeration
+include 'wordpress-registeration-form.php';
 // email templates:
-include 'wordpress-email.php';
-include 'email-temp/email-footer.php';
-include 'email-temp/email-header.php';
+// include 'wordpress-email.php';
+// include 'email-temp/email-footer.php';
+// include 'email-temp/email-header.php';
 // utilities
 include 'utilities.php';
 
