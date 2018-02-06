@@ -8,8 +8,11 @@ Author: Vahid Mohammadi
 Author URI: http://www.vahid-mohammadi.ir/
  */
 
+// utilities
+include 'utilities.php';
+
 // sidebar widgets
-include 'my-widgets.php';
+include 'wordpress-site-widgets.php';
 // setting the default display name for registered users
 include 'set-user-display-name.php';
 // post views count
@@ -46,18 +49,17 @@ include 'wordpress-registeration-form.php';
 // include 'wordpress-email.php';
 // include 'email-temp/email-footer.php';
 // include 'email-temp/email-header.php';
-// utilities
-include 'utilities.php';
 
 if (is_admin()) {
-	// customizing tinymce
-	include 'customize-tinymce.php';
-	// for debuging use:
-	// wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php');
+    // customizing tinymce
+    include 'customize-tinymce.php';
+    // for debuging use:
+    // wp_remote_get('http://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/webhook.php');
 }
 
 // load language files
-function my_plugin_init() {
-	load_plugin_textdomain('etuts-specific-plugin', false, 'etuts-specific-plugin/languages');
+function my_plugin_init()
+{
+    load_plugin_textdomain('etuts-specific-plugin', false, 'etuts-specific-plugin/languages');
 }
 add_action('init', 'my_plugin_init');

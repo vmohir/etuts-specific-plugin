@@ -34,3 +34,14 @@ function myplugin_user_register($user_id)
         wp_set_password($_POST['password'], $user_id);
     }
 }
+
+// auto login after registeration
+function auto_login_new_user($user_id)
+{
+    wp_set_current_user($user_id);
+    wp_set_auth_cookie($user_id);
+    // You can change home_url() to the specific URL,such as wp_redirect( url );
+    wp_redirect(home_url());
+    exit;
+}
+add_action('user_register', 'auto_login_new_user');

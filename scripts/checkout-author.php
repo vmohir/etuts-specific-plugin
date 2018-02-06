@@ -31,7 +31,7 @@ $data = [
     'display_name' => $user->display_name,
     'bank_account' => $bank_account,
 ];
-wp_remote_post('https://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/send-checkout.php', ['body' => $data]);
+wp_remote_post($telegram_bot . 'send-checkout.php', ['body' => $data]);
 wp_mail('email@etuts.ir', 'تسویه حساب', var_export($data, true));
 
 header('Location: ' . get_admin_url());
