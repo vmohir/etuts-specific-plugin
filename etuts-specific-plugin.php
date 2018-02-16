@@ -10,7 +10,6 @@ Author URI: http://www.vahid-mohammadi.ir/
 
 // utilities
 include 'utilities.php';
-
 // sidebar widgets
 include 'wordpress-site-widgets.php';
 // setting the default display name for registered users

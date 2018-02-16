@@ -6,6 +6,7 @@ add_action('transition_post_status', 'notify_admins_with_tbot_new_pending_post',
 
 function notify_admins_with_tbot_new_pending_post($new_status, $old_status, $post)
 {
+    global $telegram_bot;
     if ($new_status != 'pending' || $old_status == 'pending') {
         return;
     }
