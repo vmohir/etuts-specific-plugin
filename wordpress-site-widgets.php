@@ -256,6 +256,7 @@ echo $after_widget;
          ?>
 		<p>
 			<label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Title:');?></label>
+            <p>این فرم برای گزارش اشکال هست و پاسخی به گزارشات شما داده نخواهد شد. برای ارتباط با ما از طریق <a href="http://etuts.ir/contact">فرم تماس</a> یا <a href="http://t.me/etutsbot">ربات تلگرام</a> اقدام کنید.</p>
 			<input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($title); ?>" />
 		</p>
 		<?php
