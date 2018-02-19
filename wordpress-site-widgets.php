@@ -233,6 +233,7 @@ class quick_report_widget extends WP_Widget
         }
         ?>
 		<div>
+        <p>این فرم برای گزارش اشکال هست و پاسخی به گزارشات شما داده نخواهد شد. برای ارتباط با ما از طریق <a href="http://etuts.ir/contact">فرم تماس</a> یا <a href="http://t.me/etutsbot">ربات تلگرام</a> اقدام کنید.</p>
 			<form action="<?php echo plugin_dir_url(__FILE__) . 'scripts/quick-report-form.php' ?>" method="POST" id="quick-report-form" class="compact-form">
 				<?php var_export(get_userdata(1), true);?>
 				<textarea name="message_text" id="" cols="30" rows="4"></textarea>
@@ -256,7 +257,6 @@ echo $after_widget;
          ?>
 		<p>
 			<label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Title:');?></label>
-            <p>این فرم برای گزارش اشکال هست و پاسخی به گزارشات شما داده نخواهد شد. برای ارتباط با ما از طریق <a href="http://etuts.ir/contact">فرم تماس</a> یا <a href="http://t.me/etutsbot">ربات تلگرام</a> اقدام کنید.</p>
 			<input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($title); ?>" />
 		</p>
 		<?php
