@@ -1,24 +1,28 @@
 <?php 
 add_action( 'comment_form_before', 'show_message_before_comment_form', 10);
 function show_message_before_comment_form() {
+	if (is_page() || is_woocommerce()) return;
 	?>
 	<p class="symple-box green"><?php _e( 'If you have a question <b>not related</b> to this post, please use the "ask question" tab above', 'etuts-specific-plugin' ); ?></p>
 	<?php
 }
 add_action( 'comment_form_before', 'create_comment_contianer_before', 1);
 function create_comment_contianer_before() {
+	if (is_page() || is_woocommerce()) return;
 	?>
 	<div id="respond-topic-tabs">
 	<?php
 }
 add_action( 'comment_form_after', 'create_comment_contianer_after', 200);
 function create_comment_contianer_after() {
+	if (is_page() || is_woocommerce()) return;
 	?>
 	</div>
 	<?php
 }
 add_action( 'comment_form_before', 'add_bbpress_quick_topic_comment_form_before', 2);
 function add_bbpress_quick_topic_comment_form_before() {
+	if (is_page() || is_woocommerce()) return;
 	echo do_shortcode( '[symple_tabgroup][/symple_tabgroup]' ); // initialize the symple shortcode plugin
 	?>
 		<div id="symple-tab-124213" class="symple-tabs ui-tabs ui-widget ui-widget-content ui-corner-all">
@@ -32,6 +36,7 @@ function add_bbpress_quick_topic_comment_form_before() {
 }
 add_action( 'comment_form_after', 'add_bbpress_quick_topic_comment_form_after', 2);
 function add_bbpress_quick_topic_comment_form_after() {
+	if (is_page() || is_woocommerce()) return;
 	?>
 			</div>
 			<div id="symple-tab-tab-2" class="tab-content symple-clearfix ui-tabs-panel ui-widget-content ui-corner-bottom" aria-labelledby="ui-id-2" role="tabpanel" aria-hidden="true" style="display: none;">
