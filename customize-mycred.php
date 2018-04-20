@@ -126,7 +126,7 @@ function load_mycred_word_count_in_post_hook_class()
             parent::__construct(array(
                 'id'       => 'number_of_words_in_post',
                 'defaults' => array(
-                    'creds' => 5,
+                    'creds' => 4,
                     'log'   => '%plural% برای میزان کیفیت مطلب شما',
                 ),
             ), $hook_prefs, $type);

@@ -44,8 +44,8 @@ add_action('wp_dashboard_setup', 'dashboard_widgtes_setup_v');
  */
 function new_authors_steps_function()
 {
-    $user_id = get_current_user_id();
-    $user = get_userdata($user_id);
+    $user_id   = get_current_user_id();
+    $user      = get_userdata($user_id);
     $start_arg = http_build_query(['start' => 'aut' . '_' . $user->user_login . '_' . $user->user_email . '_' . $user->first_name . '_' . $user->last_name]);
     ?>
     <p>شما اکنون نویسنده ی سایت هستید. لطفا این مراحل را انجام دهید:</p>
@@ -57,7 +57,7 @@ function new_authors_steps_function()
 
 function how_to_write_post_function()
 {
-    ?>
+?>
     <div class="post-list-item">
         <h2>آموزش مبتدی مطلب نوشتن</h2>
         <p>در صورتی که با وردپرس آشنا نیستید: <a href="http://etuts.ir/files/learn-authoring/">آموزش نوشتن مطلب</a> (کلا ۵ دقیقه وقت میگیره).</p>
@@ -81,7 +81,7 @@ function how_to_write_post_function()
 
 function faq_asked_questions_authors_function()
 {
-    ?>
+?>
     <ul>
         <li>
             <h3>چرا مطلب من منتشر نمیشه؟</h3>
@@ -101,7 +101,7 @@ function faq_asked_questions_authors_function()
 function author_information_function()
 {
     $user_id = get_current_user_id();
-    $user = get_userdata($user_id);
+    $user    = get_userdata($user_id);
     ?>
     <table class="table-view-widget">
         <tr>
@@ -115,7 +115,7 @@ function author_information_function()
             <td colspan="2">
                 <span class="right-icon just-text-icon text-blue">$</span>
                 <div style="float:left">
-                    <form action="<?php echo plugin_dir_url(__FILE__) . 'scripts/checkout-author.php' ?>" method="POST">
+                    <form action="<?php echo plugin_dir_url( __FILE__ ).'scripts/checkout-author.php' ?>" method="POST">
                         <input id="bank-account-input" onchange="check_show_checkout_button" type="text" name="bank_account" value="<?php echo get_user_meta($user_id, 'bank_account', 'true'); ?>" placeholder="شماره کارت بانکی" required>
                         <input type="hidden" name="user_id" value="<?php echo $user_id; ?>">
                         <input id="checkout-submit-button" class="button button-primary" type="submit" value="تسویه">
@@ -132,7 +132,7 @@ function author_information_function()
                             }
                         }
                         document.onload(function() {
-                            check_show_checkout_button();
+                            check_show_checkout_button()
                         });
                     </script>
                 </div>

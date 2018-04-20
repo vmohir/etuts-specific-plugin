@@ -5,15 +5,16 @@ add_action('wp_insert_comment', 'notify_replied_comments_with_email', 20, 2);
 
 function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
 {
-    $send_notify_comment_bot = $telegram_bot . 'send-notify-comment.php';
+    $send_notify_comment_bot = 'https://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/send-notify-comment.php';
 
     if (get_comment($commentID) != $comment) {
         return;
     }
 
-    $post = get_post($comment->comment_post_ID);
+    $post   = get_post($comment->comment_post_ID);
     $author = get_userdata($post->post_author);
     $parent_comment = $comment->comment_parent;
+
 
     if ($comment->comment_approved == 'spam') {
         return;
@@ -21,7 +22,7 @@ function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
 
     // flags
     $send_to_author = ($author->ID == $comment->user_id) ? false : true;
-    $just_notif = ($comment->comment_approved == 1) ? true : false;
+    $just_notif     = ($comment->comment_approved == 1) ? true : false;
 
     $parent_comment_info = null;
     if ($parent_comment) {
@@ -31,25 +32,28 @@ function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
             'comment_author' => $parent_comment->comment_author,
         ];
     }
+    
 
     $data = [
-        'post_title' => $post->post_title,
-        'post_link' => get_post_permalink($post->ID),
-        'comment' => [
+        'post_title'     => $post->post_title,
+        'post_link'      => get_post_permalink($post->ID),
+        'comment'        => [
             'comment_content' => $comment->comment_content,
-            'comment_author' => $comment->comment_author,
-            'comment_id' => $commentID,
+            'comment_author'  => $comment->comment_author,
+            'comment_id'      => $commentID,
         ],
-        'just_notif' => $just_notif,
+        'just_notif'     => $just_notif,
         'parent_comment' => $parent_comment_info,
     ];
 
+
     $super_admins = get_users(['role' => 'administrator']);
     foreach ($super_admins as $i => $admin) {
-        $super_admins[$i] = $admin = $admin->user_login;
+        $super_admins[$i]        = $admin        = $admin->user_login;
         $data['author_username'] = $admin;
         wp_remote_post($send_notify_comment_bot, ['body' => $data]);
     }
+
 
     if ($send_to_author && !in_array($author->user_login, $super_admins)) {
         $data['author_username'] = $author->user_login;
@@ -63,12 +67,12 @@ function notify_replied_comments_with_email($commentID, $comment)
         return;
     }
     $post_id = $comment->comment_post_ID;
-    $post = get_post($post_id);
+    $post = get_post( $post_id );
     $post_title = $post->post_title;
     $comment_content = $comment->comment_content;
-    $comment_link = get_comment_link($comment);
+    $comment_link = get_comment_link( $comment );
     $parent = get_comment($comment->comment_parent);
-    $author = ($parent->comment_author == '') ? __('unknown', 'etuts-specific-plugin') : $parent->comment_author;
+    $author = ($parent->comment_author == '') ? __('unknown','etuts-specific-plugin') : $parent->comment_author;
     $email = $parent->comment_author_email;
 
     $email_subject = "etuts.ir - یک کامنت در پاسخ به کامنت شما";
@@ -76,14 +80,15 @@ function notify_replied_comments_with_email($commentID, $comment)
     // message content
     $header = email_template_header($email_subject);
     $footer = email_template_footer();
+    
 
-    $message = $header .
-        '<h3>در مطلب «' . $post_title . '» به این دیدگاه شما پاسخ داده شده.</h3>' .
-        '<h4>دیدگاه شما:</h4>' .
-        '<p style="padding: 20px; background: #eee">' . $comment_content . '</p>' .
-        '<p>این پاسخ را از طرف «' . $author . '» دریافت می کنید. برای مشاهده ی کامنت، روی لینک زیر کلیک کنید:</p>' .
-        '<p style="text-align:center"><a href="' . $comment_link . '">مشاهده</a></p>' .
-        $footer;
+    $message =  $header .
+                '<h3>در مطلب «'.$post_title.'» به این دیدگاه شما پاسخ داده شده.</h3>' .
+                '<h4>دیدگاه شما:</h4>'.
+                '<p style="padding: 20px; background: #eee">' . $comment_content . '</p>'.
+                '<p>این پاسخ را از طرف «'. $author .'» دریافت می کنید. برای مشاهده ی کامنت، روی لینک زیر کلیک کنید:</p>' .
+                '<p style="text-align:center"><a href="'. $comment_link .'">مشاهده</a></p>' .
+                $footer;
 
     wp_mail($email, $email_subject, $message);
 }
