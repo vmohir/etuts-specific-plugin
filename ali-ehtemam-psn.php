@@ -1,9 +1,53 @@
 <?php
-add_action('woocommerce_order_status_changed', array($this, 'payment_complete_notif_ali_ehtemam'), 99, 3);
-function payment_complete_notif_ali_ehtemam($order_id, $old_status, $new_status)
+// add_action('woocommerce_order_status_changed','payment_complete_notif_ali_ehtemam', 99, 3);
+add_action('woocommerce_order_status_processing', 'payment_complete_notif_ali_ehtemam', 10, 1);
+
+function payment_complete_notif_ali_ehtemam($order_id)
 {
-    if ($new_status == "completed") {
-        $t = $this->generate_order_file($order_id);
-        debug_vmoh_test($t);
+    global $telegram_bot;
+    $vendor_notif_url = $telegram_bot . 'send-order-notifs-vendors.php';
+    // debug_vmoh_test($order_id);
+    $order = new WC_Order($order_id);
+    $order_data = $order->get_data();
+    $billing = $order_data['billing'];
+    // debug_vmoh_test($order_data);
+    $items = $order->get_items();
+
+    foreach ($items as $item) {
+        $product_id = $item->get_product_id();
+        if ($product_id == '14440') {
+            $ali_ehtemam = true;
+        }
+
+        // $product_name = $item->get_name();
+        // $product_variation_id = $item->get_variation_id();
+    }
+    // debug_vmoh_test($ali_ehtemam);
+
+    // debug_vmoh_test($order_data['date_paid']);
+
+    $text = "سفارش جدید\n" .
+        ($order_data['customer_note'] != "" ? ("یادداشت خریدار:" . "\n" . $order_data['customer_note'] . "-------------" . "\n") : "") .
+
+        "اطلاعات کامل خریدار:" . "\n" .
+        $billing['first_name'] . " " . $billing['last_name'] . "\n" .
+        $billing['city'] . "\n" .
+        $billing['address_1'] . "\n" .
+        $billing['postcode'] . "\n" .
+        $billing['phone'] . "\n" .
+        $billing['email'] . "\n"
+    ;
+
+    // data for the comment
+    $data = [
+        'text' => $text,
+    ];
+    // debug_vmoh_test(['text' => $text]);
+
+    if ($ali_ehtemam) {
+        // debug_vmoh_test('4');
+        $data['vendor_chat_id'] = -1001379928006;
+        wp_remote_post($vendor_notif_url, ['body' => $data]);
+        wp_mail('prcgame85@gmail.com', 'سفارش جدید مشتری', $text);
     }
 }
