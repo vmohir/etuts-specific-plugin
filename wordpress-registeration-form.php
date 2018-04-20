@@ -9,7 +9,7 @@ function myplugin_register_form()
     ?>
         <p>
             <label for="password"><?php _e('Password', 'etuts-specific-plugin')?><br />
-                <input type="text" name="password" id="password" class="input" value="<?php echo esc_attr(wp_unslash($password)); ?>" size="25" /></label>
+                <input type="password" name="password" id="password" class="input" value="<?php echo esc_attr(wp_unslash($password)); ?>" size="25" /></label>
         </p>
         <?php
 }

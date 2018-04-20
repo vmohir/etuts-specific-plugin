@@ -1,5 +1,6 @@
 <?php
 
+include '../utilities.php';
 if (!isset($_POST['user_id'])) {
     die('مشکلی در تسویه حساب پیش آمده لطفا به مدیر سایت اطلاع دهید.');
 }

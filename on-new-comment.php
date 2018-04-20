@@ -5,7 +5,8 @@ add_action('wp_insert_comment', 'notify_replied_comments_with_email', 20, 2);
 
 function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
 {
-    $send_notify_comment_bot = 'https://vmoh.ir/tbots/phptelegrambottest/phptelegrambottest/send-notify-comment.php';
+    global $telegram_bot;
+    $send_notify_comment_bot = $telegram_bot . 'send-notify-comment.php';
 
     if (get_comment($commentID) != $comment) {
         return;
@@ -24,6 +25,7 @@ function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
     $send_to_author = ($author->ID == $comment->user_id) ? false : true;
     $just_notif     = ($comment->comment_approved == 1) ? true : false;
 
+    // data for the parent comment
     $parent_comment_info = null;
     if ($parent_comment) {
         $parent_comment = get_comment($comment->comment_parent);
@@ -33,7 +35,7 @@ function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
         ];
     }
     
-
+    // data for the comment
     $data = [
         'post_title'     => $post->post_title,
         'post_link'      => get_post_permalink($post->ID),
@@ -46,7 +48,7 @@ function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
         'parent_comment' => $parent_comment_info,
     ];
 
-
+    // sending notification to administrator
     $super_admins = get_users(['role' => 'administrator']);
     foreach ($super_admins as $i => $admin) {
         $super_admins[$i]        = $admin        = $admin->user_login;
@@ -54,7 +56,7 @@ function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
         wp_remote_post($send_notify_comment_bot, ['body' => $data]);
     }
 
-
+    // sending notification to the author
     if ($send_to_author && !in_array($author->user_login, $super_admins)) {
         $data['author_username'] = $author->user_login;
         wp_remote_post($send_notify_comment_bot, ['body' => $data]);
@@ -63,6 +65,7 @@ function notify_author_and_admin_with_tbot_new_comment($commentID, $comment)
 }
 function notify_replied_comments_with_email($commentID, $comment)
 {
+    // debug_vmoh_test('vahdi3');
     if (get_comment($commentID) != $comment) {
         return;
     }
