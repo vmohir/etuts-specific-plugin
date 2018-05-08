@@ -28,7 +28,7 @@ function payment_complete_notif_ali_ehtemam($order_id)
 
     $text = "سفارش جدید\n" .
         ($order_data['customer_note'] != "" ? ("یادداشت خریدار:" . "\n" . $order_data['customer_note'] . "-------------" . "\n") : "") .
-        "مبلغ پرداخت شده: " . $order_data['total'] .
+        "مبلغ پرداخت شده: " . $order_data['total'] . "\n" .
 
         "اطلاعات کامل خریدار:" . "\n" .
         $billing['first_name'] . " " . $billing['last_name'] . "\n" .
