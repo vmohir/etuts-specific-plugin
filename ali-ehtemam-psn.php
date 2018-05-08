@@ -22,12 +22,13 @@ function payment_complete_notif_ali_ehtemam($order_id)
         // $product_name = $item->get_name();
         // $product_variation_id = $item->get_variation_id();
     }
-    // debug_vmoh_test($ali_ehtemam);
+    // debug_vmoh_test(ali_ehtemam);
 
     // debug_vmoh_test($order_data['date_paid']);
 
     $text = "سفارش جدید\n" .
         ($order_data['customer_note'] != "" ? ("یادداشت خریدار:" . "\n" . $order_data['customer_note'] . "-------------" . "\n") : "") .
+        "مبلغ پرداخت شده: " . $order_data['total'] .
 
         "اطلاعات کامل خریدار:" . "\n" .
         $billing['first_name'] . " " . $billing['last_name'] . "\n" .
