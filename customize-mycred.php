@@ -20,7 +20,7 @@ function load_mycred_images_in_post_hook_class()
         function __construct($hook_prefs, $type = 'mycred_default')
         {
             parent::__construct(array(
-                'id'       => 'number_of_images_in_post',
+                'id'       => 'images_count_hook',
                 'defaults' => array(
                     'image_count' => array(
                         'creds' => 50,
@@ -124,7 +124,7 @@ function load_mycred_word_count_in_post_hook_class()
         function __construct($hook_prefs, $type)
         {
             parent::__construct(array(
-                'id'       => 'number_of_words_in_post',
+                'id'       => 'words_count_hook',
                 'defaults' => array(
                     'creds' => 4,
                     'log'   => '%plural% برای میزان کیفیت مطلب شما',
@@ -229,7 +229,7 @@ function load_mycred_aparat_movie_hook_class()
         function __construct($hook_prefs, $type = 'mycred_default')
         {
             parent::__construct(array(
-                'id'       => 'aparat_movie_in_post',
+                'id'       => 'aparat_movie_hook',
                 'defaults' => array(
                     'aparat_movie' => array(
                         'creds' => 1100,
@@ -327,7 +327,7 @@ class frequent_publish_hook extends myCRED_Hook {
 // Construct
 function __construct( $hook_prefs, $type ) {
 parent::__construct( array(
-'id'       => 'frequent_publish_post',
+'id'       => 'frequent_publish_hook',
 'defaults' => array(
 'creds'   => 1000,
 'log'     => '%plural% برای انتشار مطلب روزانه'
