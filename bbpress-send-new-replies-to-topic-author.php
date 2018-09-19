@@ -3,7 +3,6 @@
 add_action( 'bbp_new_reply',  'update_reply', 0, 6 );
 function update_reply( $reply_id = 0, $topic_id = 0, $forum_id = 0, $anonymous_data = false, $author_id = 0, $is_edit = false ) {
 
-
 	$reply_id = bbp_get_reply_id( $reply_id );
 	$topic_id = bbp_get_topic_id( $topic_id );
 

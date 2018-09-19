@@ -15,7 +15,7 @@ function payment_complete_notif_ali_ehtemam($order_id)
 
     foreach ($items as $item) {
         $product_id = $item->get_product_id();
-        if ($product_id == '14440') {
+        if ($product_id == '14440' || $product_id == '18193') {
             $ali_ehtemam = true;
         }
 
@@ -26,7 +26,8 @@ function payment_complete_notif_ali_ehtemam($order_id)
 
     // debug_vmoh_test($order_data['date_paid']);
 
-    $text = "سفارش جدید\n" .
+    $text = "محصول: " . ($product_id == '14440' ? "PS Plus" : "PlayStation Now") . "\n" .
+        "سفارش جدید" . ": " . $order_data['order_key'] . "\n" .
         ($order_data['customer_note'] != "" ? ("یادداشت خریدار:" . "\n" . $order_data['customer_note'] . "-------------" . "\n") : "") .
         "مبلغ پرداخت شده: " . $order_data['total'] . "\n" .
 
