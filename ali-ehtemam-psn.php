@@ -27,8 +27,7 @@ function payment_complete_notif_ali_ehtemam($order_id)
     // debug_vmoh_test($order_data['date_paid']);
 
     $text = "محصول: " . ($product_id == '14440' ? "PS Plus" : "PlayStation Now") . "\n" .
-        "سفارش جدید" . ": " . $order_data['order_key'] . "\n" .
-        ($order_data['customer_note'] != "" ? ("یادداشت خریدار:" . "\n" . $order_data['customer_note'] . "-------------" . "\n") : "") .
+        "سفارش جدید" . ": #" . $order_id . "\n" . ($order_data['customer_note'] != "" ? ("یادداشت خریدار:" . "\n" . $order_data['customer_note'] . "-------------" . "\n") : "") .
         "مبلغ پرداخت شده: " . $order_data['total'] . "\n" .
 
         "اطلاعات کامل خریدار:" . "\n" .
@@ -37,8 +36,7 @@ function payment_complete_notif_ali_ehtemam($order_id)
         $billing['address_1'] . "\n" .
         $billing['postcode'] . "\n" .
         $billing['phone'] . "\n" .
-        $billing['email'] . "\n"
-    ;
+        $billing['email'] . "\n";
 
     // data for the comment
     $data = [
