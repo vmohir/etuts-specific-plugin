@@ -15,7 +15,7 @@ function payment_complete_notif_ali_ehtemam($order_id)
 
     foreach ($items as $item) {
         $product_id = $item->get_product_id();
-        if ($product_id == '14440' || $product_id == '18193') {
+        if ($product_id == '14440' || $product_id == '18193' || $product_id == '21004' || $product_id == '22104') {
             $ali_ehtemam = true;
         }
 
