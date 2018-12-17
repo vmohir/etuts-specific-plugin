@@ -22,12 +22,13 @@ function payment_complete_notif_ali_ehtemam($order_id)
 
         $product_name = $item->get_name();
         debug_vmoh_test($product_name);
-        debug_vmoh_test($item['data']);
+        // debug_vmoh_test($item['data']);
         debug_vmoh_test($order_data);
         // $product_variation_id = $item->get_variation_id();
-        $product_title += "به همراه: ";
-        $product_title += ($product_id == '14440' ? "اکانت PS Plus" : ($product_id == '18193' ? "اکانت PlayStation Now" : ($product_id == '21004' ? "Battlefield1" : "پکیج اکانت PS NOW و PS PLUS")));
+        // $product_title += "به همراه: ";
+        $product_title += $product_name;
         $product_title += "\n";
+        debug_vmoh_test($product_title);
     }
     // debug_vmoh_test(ali_ehtemam);
 
