@@ -20,10 +20,10 @@ function payment_complete_notif_ali_ehtemam($order_id)
             $ali_ehtemam = true;
         }
 
-        $product_name = $item->get_name();
-        debug_vmoh_test($product_name);
+        $product_name = (string) $item->get_name();
+        debug_vmoh_test(["productname" => $product_name]);
         // debug_vmoh_test($item['data']);
-        debug_vmoh_test($order_data);
+        // debug_vmoh_test($order_data);
         // $product_variation_id = $item->get_variation_id();
         // $product_title += "به همراه: ";
         $product_title += $product_name;
@@ -34,7 +34,7 @@ function payment_complete_notif_ali_ehtemam($order_id)
 
     // debug_vmoh_test($order_data['date_paid']);
 
-    $text = "محصول: " . $product_title . "\n" .
+    $text = "محصول: " . ($product_id == '14440' ? "PS Plus" : "PlayStation Now") . "\n" .
         "سفارش جدید" . ": #" . $order_id . "\n" . ($order_data['customer_note'] != "" ? ("یادداشت خریدار:" . "\n" . $order_data['customer_note'] . "-------------" . "\n") : "") .
         "مبلغ پرداخت شده: " . $order_data['total'] . "\n" .
 
